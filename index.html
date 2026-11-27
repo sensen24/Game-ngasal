@@ -218,7 +218,12 @@ document.addEventListener('keydown',e=>{if($('dlg').classList.contains('on')&&(e
 
 /* ---------- AUDIO ---------- */
 let ac,master,music=false,step=0,nt=0,mt=null;
-function audio(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.16;master.connect(ac.destination)}catch(e){}}if(ac&&ac.state=='suspended')ac.resume().catch(()=>{});return ac}
+let unl=null;
+function unlockIOS(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ if(unl)return;try{const n=8000,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+ w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+ unl=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));unl.loop=true;unl.setAttribute('playsinline','');const pr=unl.play();if(pr)pr.catch(()=>{unl=null})}catch(e){}}
+function audio(){unlockIOS();if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.16;master.connect(ac.destination)}catch(e){}}if(ac&&ac.state=='suspended')ac.resume().catch(()=>{});return ac}
 const mtof=m=>440*2**((m-69)/12);
 function tone(f,t,d,type,v,f2){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.02)}
 function hat(t,v){if(!ac)return;const b=ac.createBuffer(1,ac.sampleRate*.04,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='highpass';f.frequency.value=7000;g.gain.value=v;s.buffer=b;s.connect(f);f.connect(g);g.connect(master);s.start(t)}
@@ -229,12 +234,34 @@ function sched(){while(nt<ac.currentTime+.15){const bar=Math.floor(step/16)%4,s=
  if(s%4==2)hat(nt,.12);if(s==4||s==12)hat(nt,.25);
  if(s%4==0&&Math.random()<.4)tone(mtof(PENTA[Math.floor(Math.random()*6)]),nt,.3,'square',.03);
  nt+=.15;step++}}
-function setMusic(on){music=on;$('mus').setAttribute('aria-pressed',on);$('mus').textContent='Musik: '+(on?'nyala':'mati');
- clearInterval(mt);if(on&&audio()){nt=ac.currentTime+.05;mt=setInterval(sched,30)}}
+/* musik dirender jadi file WAV lalu diputar lewat <audio>: paling andal di iPhone, tetap bunyi walau mode senyap */
+let bgm=null;
+function wav(d,sr){const n=d.length,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+ w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+ for(let i=0;i<n;i++)v.setInt16(44+i*2,Math.max(-1,Math.min(1,d[i]))*32767,true);return new Blob([b],{type:'audio/wav'})}
+function renderBGM(){const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!OAC)return;
+ const sr=22050,steps=128,len=Math.floor(sr*steps*.15);let oc;try{oc=new OAC(1,len,sr)}catch(e){return}
+ const m=oc.createGain();m.gain.value=.9;m.connect(oc.destination);let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const T=(f,t,d,type,vl)=>{const o=oc.createOscillator(),g=oc.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vl,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(m);o.start(t);o.stop(t+d+.02)};
+ const nb=oc.createBuffer(1,Math.floor(sr*.04),sr),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=R()*2-1;
+ const H=(t,vl)=>{const x=oc.createBufferSource(),f=oc.createBiquadFilter(),g=oc.createGain();f.type='highpass';f.frequency.value=6000;g.gain.value=vl;x.buffer=nb;x.connect(f);f.connect(g);g.connect(m);x.start(t)};
+ for(let st=0;st<steps;st++){const t=st*.15,s=st%16,ch=PROG[Math.floor(st/16)%4];
+  if(s==0||s==6||s==8||s==14)T(mtof(ch[0]-12),t,.28,'triangle',.5);
+  if(s%2==0)T(mtof(ch[(s/2)%3]+12),t,.12,'square',.06);
+  if(s%4==2)H(t,.15);if(s==4||s==12)H(t,.3);
+  if(s%4==0&&R()<.45)T(mtof(PENTA[Math.floor(R()*6)]),t,.3,'square',.06)}
+ let got=false;const done=buf=>{if(got||!buf)return;got=true;bgm=new Audio(URL.createObjectURL(wav(buf.getChannelData(0),sr)));bgm.loop=true;bgm.preload='auto';bgm.setAttribute('playsinline','');bgm.load()};
+ oc.oncomplete=e=>done(e.renderedBuffer);try{const pr=oc.startRendering();if(pr&&pr.then)pr.then(done).catch(()=>{})}catch(e){}}
+renderBGM();
+function setMusic(on){music=on;$('mus').setAttribute('aria-pressed',on);$('mus').textContent='Musik: '+(on?'nyala':'mati');clearInterval(mt);
+ if(bgm){if(on){const pr=bgm.play();if(pr)pr.catch(()=>{music=false;$('mus').setAttribute('aria-pressed',false);$('mus').textContent='Musik: ketuk lagi'})}else bgm.pause();return}
+ if(on&&audio()){nt=ac.currentTime+.05;mt=setInterval(sched,30)}}
 let musPref=true;try{musPref=localStorage.getItem('darinol-mus')!=='0'}catch(e){}
 $('mus').onclick=e=>{e.stopPropagation();setMusic(!music);musPref=music;try{localStorage.setItem('darinol-mus',music?'1':'0')}catch(er){}};
-const kick=e=>{if(e.target.closest&&e.target.closest('#mus'))return;if(musPref&&!music)setMusic(true);document.removeEventListener('pointerdown',kick,true);document.removeEventListener('keydown',kick,true)};
-document.addEventListener('pointerdown',kick,true);document.addEventListener('keydown',kick,true);
+const kick=e=>{if(e.target.closest&&e.target.closest('#mus'))return;audio();if(!musPref)return;
+ if(bgm){if(!bgm.paused)return;clearInterval(mt);music=true;$('mus').setAttribute('aria-pressed',true);$('mus').textContent='Musik: nyala';const pr=bgm.play();if(pr)pr.catch(()=>{})}
+ else if(!music)setMusic(true)};
+['touchend','click','keydown'].forEach(t=>document.addEventListener(t,kick,true));
 if(musPref){$('mus').setAttribute('aria-pressed','true');$('mus').textContent='Musik: nyala'}
 function sfx(k){if(!audio())return;const t=ac.currentTime;
  if(k=='buy'){tone(660,t,.08,'square',.12);tone(990,t+.08,.12,'square',.12)}
