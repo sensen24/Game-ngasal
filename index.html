@@ -232,23 +232,38 @@ const CH={
 const GOALS=[['n15',15e6],['n30',30e6],['n100',100e6],['n300',300e6],['n600',600e6],['n3m',3e9],['n20m',20e9]];
 
 function say(lines){queue.push(...lines.map(l=>[l[0],l[1].replace('{d}',S.day)]));if(!$('dlg').classList.contains('on'))nextLine()}
-/* suara karakter: pakai suara bahasa Indonesia bawaan HP, nada beda per tokoh */
-const TTS=window.speechSynthesis;let voOn=true,cur=null,spoken=false,idv=[],gest=false;try{voOn=localStorage.getItem('darinol-vo')!=='0'}catch(e){}
-const VP={Raka:{p:.8,r:1.02,v:0},Dimas:{p:1.15,r:1.15,v:1},Ibu:{p:1.3,r:.88,v:2},Narator:{p:.7,r:.95,v:3}};
+/* suara karakter: mode 'tts' = suara bahasa Indonesia bawaan HP, mode 'game' = suara gumam ala game (diputar lewat <audio>, tetap bunyi di iPhone) */
+const TTS=window.speechSynthesis;let voMode='tts',cur=null,spoken=false,idv=[],gest=false,vox=null,voxOk=false,ttsTimer=null;
+try{voMode=localStorage.getItem('darinol-vm')||'tts'}catch(e){}if(!TTS&&voMode=='tts')voMode='game';
+const VP={Raka:{p:.8,r:1.02,v:0,f:165},Dimas:{p:1.15,r:1.15,v:1,f:230},Ibu:{p:1.3,r:.88,v:2,f:300},Narator:{p:.7,r:.95,v:3,f:125}};
 function pickVoices(){if(!TTS)return;const all=TTS.getVoices();idv=all.filter(v=>/^id|ind/i.test(v.lang));if(!idv.length)idv=all.filter(v=>/indones/i.test(v.name))}
 if(TTS){pickVoices();try{TTS.addEventListener('voiceschanged',pickVoices)}catch(e){TTS.onvoiceschanged=pickVoices}}
-function speak(){if(!TTS||!voOn||!cur||!gest)return;spoken=true;try{TTS.cancel();const u=new SpeechSynthesisUtterance(cur[1].replace(/\(.*?\)/g,'').replace(/RakaEx/g,'Raka Ex'));
- const c=VP[cur[0]]||VP.Narator;u.lang='id-ID';if(idv.length)u.voice=idv[c.v%idv.length];u.pitch=c.p;u.rate=c.r;u.volume=1;
- if(bgm)bgm.volume=.35;u.onend=u.onerror=()=>{if(bgm)bgm.volume=1};TTS.speak(u)}catch(e){}}
-function setVo(on){voOn=on;$('vo').setAttribute('aria-pressed',on);$('vo').textContent='Suara karakter: '+(on?'nyala':'mati');try{localStorage.setItem('darinol-vo',on?'1':'0')}catch(e){}
- if(!on&&TTS)TTS.cancel();else if(on&&$('dlg').classList.contains('on'))speak()}
-$('vo').onclick=()=>setVo(!voOn);setVo(voOn);
-if(!TTS)$('vo').textContent='Suara karakter: tidak didukung';
-function nextLine(){const l=queue.shift();if(!l){$('dlg').classList.remove('on');paused=false;cur=null;if(TTS)TTS.cancel();return}
+function voxPrime(){if(voxOk)return;try{vox=vox||new Audio();vox.setAttribute('playsinline','');vox.src=URL.createObjectURL(wav(new Float32Array(2205),22050));const pr=vox.play();if(pr)pr.then(()=>{voxOk=true}).catch(()=>{});else voxOk=true}catch(e){}}
+function babble(text,who,line){const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!OAC||!vox)return;const c=VP[who]||VP.Narator,sr=22050;
+ const ev=[];let t=.05;for(const w of text.replace(/\(.*?\)/g,'').split(/\s+/)){if(!w)continue;const n=Math.min(4,Math.ceil(w.replace(/[^\w]/g,'').length/3))||1;
+  for(let i=0;i<n;i++){const d=.065+Math.random()*.04;ev.push([t,d,c.f*(1+(Math.random()-.5)*.4)]);t+=d+.018}t+=/[.!?]$/.test(w)?.32:/[,]$/.test(w)?.18:.05;if(t>9)break}
+ let oc;try{oc=new OAC(1,Math.ceil(sr*(t+.2)),sr)}catch(e){return}const lp=oc.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1800;lp.connect(oc.destination);
+ for(const[st,d,f]of ev){for(const[type,mul,v]of[['square',1,.16],['triangle',2.01,.08]]){const o=oc.createOscillator(),g=oc.createGain();o.type=type;o.frequency.setValueAtTime(f*mul,st);o.frequency.linearRampToValueAtTime(f*mul*(Math.random()<.5?.9:1.08),st+d);
+  g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(v,st+.012);g.gain.linearRampToValueAtTime(0,st+d);o.connect(g);g.connect(lp);o.start(st);o.stop(st+d+.01)}}
+ let got=false;const done=buf=>{if(got||!buf||(cur!==line&&!line.t))return;got=true;try{const old=vox.src;vox.src=URL.createObjectURL(wav(buf.getChannelData(0),sr));vox.play().catch(()=>{});setTimeout(()=>URL.revokeObjectURL(old),3000)}catch(e){}};
+ oc.oncomplete=e=>done(e.renderedBuffer);try{const pr=oc.startRendering();if(pr&&pr.then)pr.then(done).catch(()=>{})}catch(e){}}
+function speak(l){l=l||cur;if(!l||!gest||voMode=='off')return;if(l===cur)spoken=true;
+ if(voMode=='game'){if(TTS)TTS.cancel();babble(l[1],l[0],l);return}
+ try{TTS.cancel();const u=new SpeechSynthesisUtterance(l[1].replace(/\(.*?\)/g,'').replace(/RakaEx/g,'Raka Ex'));
+  const c=VP[l[0]]||VP.Narator;u.lang='id-ID';if(idv.length)u.voice=idv[c.v%idv.length];u.pitch=c.p;u.rate=c.r;u.volume=1;
+  clearTimeout(ttsTimer);ttsTimer=setTimeout(()=>{if(voMode=='tts'){setVo('game');toast('Suara HP tidak keluar, pindah ke suara gaya game');speak(l)}},2500);
+  u.onstart=()=>clearTimeout(ttsTimer);u.onerror=e=>{if(e&&e.error!='interrupted'&&e.error!='canceled'){clearTimeout(ttsTimer);setVo('game');speak(l)}};
+  TTS.speak(u)}catch(e){setVo('game');speak(l)}}
+const VOL={tts:'Suara karakter: bicara (suara HP)',game:'Suara karakter: gaya game',off:'Suara karakter: mati'};
+function setVo(m){voMode=m;$('vo').textContent=VOL[m];$('vo').setAttribute('aria-pressed',m!='off');try{localStorage.setItem('darinol-vm',m)}catch(e){}if(m!='tts'&&TTS)TTS.cancel()}
+$('vo').onclick=()=>{const order=TTS?['tts','game','off']:['game','off'];setVo(order[(order.indexOf(voMode)+1)%order.length]);gest=true;voxPrime();
+ if(voMode!='off'){const l=['Raka','Halo, aku Raka. Ayo cari cuan!'];l.t=1;speak(l)}};
+setVo(voMode);
+function nextLine(){const l=queue.shift();if(!l){$('dlg').classList.remove('on');paused=false;cur=null;if(TTS)TTS.cancel();if(vox)vox.pause();return}
  cur=l;spoken=false;speak();
  paused=true;$('dlg').classList.add('on');$('ava').innerHTML=avatar(l[0]);$('who').textContent=l[0].toUpperCase();
  full=l[1];let i=0;$('txt').textContent='';clearInterval(typing);
- typing=setInterval(()=>{i++;$('txt').textContent=full.slice(0,i);if(i%3==0&&!(voOn&&TTS))blip();if(i>=full.length){clearInterval(typing);typing=null}},22)}
+ typing=setInterval(()=>{i++;$('txt').textContent=full.slice(0,i);if(i%3==0&&voMode=='off')blip();if(i>=full.length){clearInterval(typing);typing=null}},22)}
 $('box').onclick=()=>{if(typing){clearInterval(typing);typing=null;$('txt').textContent=full}else nextLine()};
 document.addEventListener('keydown',e=>{if($('dlg').classList.contains('on')&&(e.key==' '||e.key=='Enter')){e.preventDefault();$('box').click()}});
 
@@ -315,7 +330,7 @@ function setMusic(on){music=on;$('mus').setAttribute('aria-pressed',on);$('mus')
  if(on&&audio()){nt=ac.currentTime+.05;mt=setInterval(sched,30)}}
 let musPref=true;try{musPref=localStorage.getItem('darinol-mus')!=='0'}catch(e){}
 $('mus').onclick=e=>{e.stopPropagation();setMusic(!music);musPref=music;try{localStorage.setItem('darinol-mus',music?'1':'0')}catch(er){}};
-const kick=e=>{gest=true;if(cur&&!spoken&&voOn)speak();if(e.target.closest&&e.target.closest('#mus'))return;audio();if(!musPref)return;
+const kick=e=>{gest=true;voxPrime();if(cur&&!spoken)speak();if(e.target.closest&&e.target.closest('#mus'))return;audio();if(!musPref)return;
  if(bgm){if(!bgm.paused)return;clearInterval(mt);music=true;$('mus').setAttribute('aria-pressed',true);$('mus').textContent='Musik: nyala';const pr=bgm.play();if(pr)pr.catch(()=>{})}
  else if(!music)setMusic(true)};
 ['touchend','click','keydown'].forEach(t=>document.addEventListener(t,kick,true));
