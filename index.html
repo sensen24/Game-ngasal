@@ -45,10 +45,16 @@ header h1{font-size:13px;margin:0;color:var(--acc);flex:1 1 auto;line-height:1.6
 .coinhead b{font-size:clamp(24px,5vw,34px)}
 .fig{position:relative;height:clamp(260px,42vh,400px)}
 .fig canvas{position:absolute;inset:0;width:100%;height:100%}
-#coins{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
-#coins button{flex:none;scroll-snap-align:start;background:var(--pan2);padding:8px 12px;text-align:left;line-height:1.25;min-width:118px;border:1px solid transparent}
-#coins button[aria-pressed=true]{border-color:var(--acc)}
-#coins small{display:block;font-size:13px}
+#mtabs{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+#mtabs button{background:var(--pan2);padding:0 12px;font-size:14px;min-height:38px}
+#mtabs button[aria-pressed=true]{background:var(--acc);color:#1a0d06;font-weight:700}
+#coins{display:grid;max-height:380px;overflow-y:auto;border-top:1px solid var(--line)}
+#coins button{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 92px;gap:8px;align-items:center;background:none;border-radius:0;border-bottom:1px solid var(--line);padding:8px 4px;text-align:left}
+#coins button[aria-pressed=true]{background:var(--pan2)}
+#coins small{display:block;font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#coins .pc{justify-self:end;text-align:center;border-radius:6px;padding:4px 6px;font-size:13px;font-weight:700;min-width:84px}
+#coins .pc.up{background:#2fd67e26}#coins .pc.dn{background:#ff4d6a26}
+.meme{font-size:9px;background:var(--acc);color:#1a0d06;border-radius:4px;padding:1px 4px;margin-left:4px;vertical-align:2px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
 .tabs button{background:var(--pan2);font-weight:700}
 .tabs .on.b{background:var(--up);color:#062612}.tabs .on.s{background:var(--dn);color:#2a0610}
@@ -112,7 +118,7 @@ body{padding-bottom:64px}section>*{scroll-margin-top:90px}
       <div class="coinhead"><span class="px" style="font-size:12px" id="cSym">RKB</span><b class="num" id="cPrice">0</b><span class="num" id="cChg">0%</span><span style="color:var(--mut);font-size:14px" id="cName"></span></div>
       <div class="fig"><canvas id="chart"></canvas></div>
     </div>
-    <div class="card" id="pasarC"><h2 class="px">PASAR</h2><div id="coins"></div></div>
+    <div class="card" id="pasarC"><h2 class="px">PASAR</h2><div id="mtabs"><button data-f="all" aria-pressed="true">Semua</button><button data-f="meme">Koin meme</button><button data-f="gain">Naik tertinggi</button><button data-f="lose">Turun</button></div><div id="coins"></div></div>
   </section>
 
   <section style="display:grid;gap:14px;align-content:start">
@@ -148,30 +154,44 @@ body{padding-bottom:64px}section>*{scroll-margin-top:90px}
 <script>
 {
 const $=id=>document.getElementById(id);
-const rp=n=>{const a=Math.abs(n);const d=a<10?3:a<1000?2:0;return (n<0?'-':'')+a.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d})};
+const rp=n=>{const a=Math.abs(n);if(a>0&&a<1)return (n<0?'-':'')+a.toLocaleString('id-ID',{maximumSignificantDigits:4,minimumSignificantDigits:2});const d=a<10?3:a<1000?2:0;return (n<0?'-':'')+a.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d})};
+const pf=p=>(p>=0?'+':'')+(Math.abs(p)>=1000?Math.round(p).toLocaleString('id-ID'):p.toFixed(2))+'%';
 const qf=n=>n.toLocaleString('id-ID',{maximumFractionDigits:n<1?6:n<100?4:2});
 const START=10e6,FEE=.001,FOOD=35000,DAYTICKS=40,KEY='darinol-v1';
 
 const COINS=[
  {sym:'RKB',name:'Rakabit',p:950e6,vol:.004},
  {sym:'ETR',name:'Etheria',p:42e6,vol:.006},
+ {sym:'SOLR',name:'Solaris',p:2.4e6,vol:.009},
+ {sym:'NUSA',name:'NusaChain',p:15000,vol:.01},
  {sym:'SHEN',name:'ShenCoin',p:8200,vol:.012},
- {sym:'DOGI',name:'Dogiku',p:2.35,vol:.02},
- {sym:'PEPI',name:'Pepiswap',p:.018,vol:.03}];
+ {sym:'KOPI',name:'KopiToken',p:640,vol:.015},
+ {sym:'SAMBAL',name:'Sambalfi',p:3.1,vol:.025,meme:1},
+ {sym:'DOGI',name:'Dogiku',p:2.35,vol:.02,meme:1},
+ {sym:'ONDEL',name:'OndelSwap',p:.12,vol:.03,meme:1},
+ {sym:'PEPI',name:'Pepiswap',p:.018,vol:.03,meme:1},
+ {sym:'GORENG',name:'Gorengan',p:.0009,vol:.04,meme:1},
+ {sym:'KUCING',name:'Kucingku',p:.00042,vol:.035,meme:1},
+ {sym:'LELE',name:'LeleMoon',p:.00008,vol:.045,meme:1},
+ {sym:'BAKSO',name:'BaksoInu',p:.0000031,vol:.04,meme:1},
+ {sym:'MOON',name:'MoonRaka',p:.00000058,vol:.05,meme:1}];
 const ITEMS=[
  {id:'hp',name:'HP baru',price:4e6,line:'HP lama sudah retak. Sekarang grafik kelihatan jelas!'},
  {id:'motor',name:'Motor',price:25e6,line:'Motor pertama! Nggak perlu desak-desakan di busway lagi.'},
  {id:'apart',name:'Sewa apartemen',price:80e6,line:'Selamat tinggal kamar kos 3x3. Halo apartemen!'},
  {id:'mobil',name:'Mobil',price:250e6,line:'Mobil sendiri. Dulu cuma bisa lihat di parkiran mal.'},
- {id:'rumah',name:'Rumah untuk Ibu',price:900e6,line:'',end:true}];
+ {id:'rumah',name:'Rumah untuk Ibu',price:900e6,line:'',end:true},
+ {id:'jet',name:'Jet pribadi',price:15e9,line:'Jet pribadi. Dulu naik angkot aja harus hitung recehan.'},
+ {id:'pulau',name:'Pulau pribadi',price:80e9,line:'Sebuah pulau kecil di Raja Ampat. Raka menamainya Pulau Nol.'}];
 
-let S,sel=0,mode='buy',queue=[],typing=null,full='',paused=false;
+let mf='all',S,sel=0,mode='buy',queue=[],typing=null,full='',paused=false;
 
 function fresh(){return{cash:START,day:1,tick:0,next:12,owned:{},flags:{},
- coins:COINS.map(c=>{const k=[];let p=c.p;for(let i=0;i<40;i++){const o=p;let h=o,l=o;for(let j=0;j<4;j++){p*=1+rnd()*c.vol;h=Math.max(h,p);l=Math.min(l,p)}k.push({o,h,l,c:p})}return{sym:c.sym,name:c.name,vol:c.vol,price:p,open:p,hold:0,avg:0,k,boost:0,bm:1}})}}
+ coins:COINS.map(newCoin)}}
+function newCoin(c){{const k=[];let p=c.p;for(let i=0;i<40;i++){const o=p;let h=o,l=o;for(let j=0;j<4;j++){p*=1+rnd()*c.vol;h=Math.max(h,p);l=Math.min(l,p)}k.push({o,h,l,c:p})}return{sym:c.sym,name:c.name,vol:c.vol,meme:c.meme||0,price:p,open:p,base:p,hold:0,avg:0,k,boost:0,bm:1}}}
 function rnd(){return (Math.random()+Math.random()+Math.random()-1.5)*1.4}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.coins&&s.coins.length===COINS.length)return s}catch(e){}return null}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.coins)){for(const d of COINS){const c=s.coins.find(x=>x.sym==d.sym);if(c){c.vol=d.vol;c.meme=d.meme||0;c.base=c.base||c.price}else s.coins.push(newCoin(d))}return s}}catch(e){}return null}
 
 const net=()=>S.cash+S.coins.reduce((a,c)=>a+c.hold*c.price,0)+ITEMS.reduce((a,i)=>a+(S.owned[i.id]?i.price*.8:0),0);
 
@@ -201,12 +221,14 @@ const CH={
  n30:[['Dimas','Tiga puluh juta?! Rak, ajarin aku dong!'],['Raka','Kuncinya satu, Dim: jangan semua uang ditaruh di satu koin.'],['Narator','Toko Mimpi sekarang terasa dekat. Motor, apartemen... satu per satu.']],
  n100:[['Narator','Seratus juta rupiah. Angka yang dulu cuma ada di sinetron.'],['Raka','Tanganku gemetar tiap buka aplikasi. Ini nyata, kan?'],['Dimas','Rak, ada grup "sinyal pasti cuan" nih, mau ikut?'],['Raka','Nggak, Dim. "Pasti cuan" itu kata-kata paling bahaya di pasar.']],
  n300:[['Ibu','Nak, tetangga bilang kamu sekarang orang kaya. Ibu cuma mau kamu sehat.'],['Raka','Bu, sebentar lagi. Aku mau Ibu punya rumah sendiri, nggak ngontrak lagi.']],
+ n3m:[['Narator','Tiga miliar. Nama Raka mulai dibicarakan di grup-grup trader.'],['Dimas','Rak, kamu jadi legenda koin meme!'],['Raka','Koin meme itu roller coaster, Dim. Hari ini naik ribuan persen, besok bisa jadi nol.']],
+ n20m:[['Narator','Dua puluh miliar. Dari kamar kos 3x3 sampai jadi sultan.'],['Ibu','Nak, uang sebanyak apa pun, jangan lupa sholat dan berbagi ya.'],['Raka','Iya, Bu. Besok aku bangun sekolah di kampung kita.']],
  n600:[['Narator','Enam ratus juta. Rumah di pinggir kota itu tinggal beberapa langkah lagi.'],['Raka','Jangan ceroboh sekarang. Satu dump besar bisa menghapus setengahnya.']],
  l6:[['Raka','Sial... hampir separuh modal hilang.'],['Dimas','Tarik napas, Rak. Jangan balas dendam ke pasar. Itu jebakan paling umum.']],
  l2:[['Ibu','Nak, kalau capek, pulang saja. Ibu masak sayur asem.'],['Raka','...Aku belum boleh menyerah. Tapi aku harus lebih hati-hati.']],
  over:[['Narator','Saldo habis. Layar HP padam, dan kamar kos terasa lebih sunyi dari biasanya.'],['Raka','Pasar tidak jahat. Aku yang terlalu terburu-buru.'],['Narator','TAMAT (akhir buruk). Tekan "Mulai dari nol" untuk mencoba lagi dengan strategi baru.']],
  end:[['Narator','Hari ke-{d}. Sebuah rumah kecil bercat putih, pohon mangga di halaman.'],['Ibu','Ini... rumah kita, Nak? Ya Allah...'],['Raka','Rumah Ibu. Dari nol, Bu. Dari kamar kos itu.'],['Dimas','Gila, Rak. Kamu benar-benar berhasil.'],['Narator','TAMAT (akhir bahagia). Kamu boleh terus trading untuk mengejar rekor kekayaan.']]};
-const GOALS=[['n15',15e6],['n30',30e6],['n100',100e6],['n300',300e6],['n600',600e6]];
+const GOALS=[['n15',15e6],['n30',30e6],['n100',100e6],['n300',300e6],['n600',600e6],['n3m',3e9],['n20m',20e9]];
 
 function say(lines){queue.push(...lines.map(l=>[l[0],l[1].replace('{d}',S.day)]));if(!$('dlg').classList.contains('on'))nextLine()}
 function nextLine(){const l=queue.shift();if(!l){$('dlg').classList.remove('on');paused=false;return}
@@ -239,20 +261,41 @@ let bgm=null;
 function wav(d,sr){const n=d.length,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
  for(let i=0;i<n;i++)v.setInt16(44+i*2,Math.max(-1,Math.min(1,d[i]))*32767,true);return new Blob([b],{type:'audio/wav'})}
-function renderBGM(){const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!OAC)return;
- const sr=22050,steps=128,len=Math.floor(sr*steps*.15);let oc;try{oc=new OAC(1,len,sr)}catch(e){return}
- const m=oc.createGain();m.gain.value=.9;m.connect(oc.destination);let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
- const T=(f,t,d,type,vl)=>{const o=oc.createOscillator(),g=oc.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vl,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(m);o.start(t);o.stop(t+d+.02)};
- const nb=oc.createBuffer(1,Math.floor(sr*.04),sr),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=R()*2-1;
- const H=(t,vl)=>{const x=oc.createBufferSource(),f=oc.createBiquadFilter(),g=oc.createGain();f.type='highpass';f.frequency.value=6000;g.gain.value=vl;x.buffer=nb;x.connect(f);f.connect(g);g.connect(m);x.start(t)};
- for(let st=0;st<steps;st++){const t=st*.15,s=st%16,ch=PROG[Math.floor(st/16)%4];
-  if(s==0||s==6||s==8||s==14)T(mtof(ch[0]-12),t,.28,'triangle',.5);
-  if(s%2==0)T(mtof(ch[(s/2)%3]+12),t,.12,'square',.06);
-  if(s%4==2)H(t,.15);if(s==4||s==12)H(t,.3);
-  if(s%4==0&&R()<.45)T(mtof(PENTA[Math.floor(R()*6)]),t,.3,'square',.06)}
- let got=false;const done=buf=>{if(got||!buf)return;got=true;bgm=new Audio(URL.createObjectURL(wav(buf.getChannelData(0),sr)));bgm.loop=true;bgm.preload='auto';bgm.setAttribute('playsinline','');bgm.load()};
- oc.oncomplete=e=>done(e.renderedBuffer);try{const pr=oc.startRendering();if(pr&&pr.then)pr.then(done).catch(()=>{})}catch(e){}}
-renderBGM();
+/* lo-fi santai: 72 BPM, akor jazz, piano lembut, drum pelan, melodi acak berbeda tiap lagu */
+const LOFI=[[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]],[[50,53,57,60],[55,59,62,65],[48,52,55,59],[57,60,64,67]],[[57,60,64,67],[50,53,57,60],[55,59,62,65],[48,52,55,59]],[[53,57,60,64],[55,59,62,65],[52,55,59,62],[57,60,64,67]]];
+const SCALE=[72,74,76,79,81,84,86,88];
+let nextBgm=null,rendering=false;
+function renderBGM(cb){const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!OAC||rendering)return;rendering=true;
+ const sr=22050,beat=60/72,bars=24,len=Math.floor(sr*bars*4*beat);let oc;try{oc=new OAC(1,len,sr)}catch(e){rendering=false;return}
+ let seed=(Date.now()%100000)+11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const lp=oc.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;const m=oc.createGain();m.gain.value=.8;lp.connect(m);m.connect(oc.destination);
+ const keys=oc.createBiquadFilter();keys.type='lowpass';keys.frequency.value=1500;keys.connect(lp);
+ const env=(t,a,v,d)=>{const g=oc.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);return g};
+ const osc=(type,f,t,d,g,dest,det)=>{const o=oc.createOscillator();o.type=type;o.frequency.value=f;if(det)o.detune.value=det;o.connect(g);g.connect(dest);o.start(t);o.stop(t+d+.05)};
+ const ep=(f,t,d,v)=>{osc('sine',f,t,d,env(t,.015,v,d),keys);osc('triangle',f,t,d,env(t,.02,v*.35,d*.7),keys,7)};
+ const nb=oc.createBuffer(1,Math.floor(sr*.3),sr),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=R()*2-1;
+ const noise=(t,type,f,v,d)=>{const x=oc.createBufferSource(),fl=oc.createBiquadFilter(),g=env(t,.003,v,d);fl.type=type;fl.frequency.value=f;x.buffer=nb;x.connect(fl);fl.connect(g);g.connect(lp);x.start(t);x.stop(t+d+.05)};
+ const kick=(t,v)=>{const o=oc.createOscillator(),g=env(t,.004,v,.35);o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(42,t+.18);o.connect(g);g.connect(lp);o.start(t);o.stop(t+.4)};
+ const sw=beat*.58;let prog=LOFI[Math.floor(R()*4)],last=4;
+ for(let bar=0;bar<bars;bar++){const t0=bar*4*beat;if(bar%8==0)prog=LOFI[Math.floor(R()*4)];const ch=prog[bar%4],intro=bar<2,outro=bar>=bars-1;
+  const vel=.05+R()*.015;ch.forEach((n,j)=>ep(mtof(n),t0+j*.03,beat*3.6,vel));
+  if(R()<.5)ch.slice(1).forEach((n,j)=>ep(mtof(n),t0+2.5*beat+j*.03,beat*1.4,vel*.55));
+  osc('sine',mtof(ch[0]-24),t0,beat*1.8,env(t0,.02,.32,beat*1.8),lp);
+  osc('sine',mtof((R()<.5?ch[0]:ch[2])-24),t0+2.5*beat,beat*1.2,env(t0+2.5*beat,.02,.26,beat*1.2),lp);
+  if(!intro&&!outro){kick(t0,.5);kick(t0+1.5*beat+(R()<.5?sw-beat*.5:0),.38);if(R()<.4)kick(t0+2.5*beat,.3);
+   noise(t0+beat,'bandpass',1700,.13,.18);noise(t0+3*beat,'bandpass',1700,.13,.18);
+   for(let q=0;q<4;q++){noise(t0+q*beat,'highpass',7000,.035,.05);noise(t0+q*beat+sw,'highpass',7000,.022,.04)}}
+  const dens=intro?0:bar%8<4?.35:.55;
+  for(let q=0;q<8;q++){if(R()>dens)continue;const tt=t0+Math.floor(q/2)*beat+(q%2?sw:0);
+   last=Math.max(0,Math.min(SCALE.length-1,last+Math.floor(R()*5)-2));const d=beat*(R()<.3?1.5:.7);
+   osc('triangle',mtof(SCALE[last]),tt,d,env(tt,.02,.045,d),keys);osc('sine',mtof(SCALE[last]+12),tt,d*.6,env(tt,.01,.012,d*.6),keys)}}
+ for(let i=0;i<bars*6;i++){const t=R()*len/sr;noise(t,'highpass',3000,.02+R()*.03,.01)}
+ let got=false;const done=buf=>{if(got||!buf)return;got=true;rendering=false;cb(URL.createObjectURL(wav(buf.getChannelData(0),sr)))};
+ oc.oncomplete=e=>done(e.renderedBuffer);try{const pr=oc.startRendering();if(pr&&pr.then)pr.then(done).catch(()=>{rendering=false})}catch(e){rendering=false}}
+renderBGM(u=>{bgm=new Audio(u);bgm.preload='auto';bgm.setAttribute('playsinline','');bgm.load();
+ bgm.addEventListener('ended',()=>{if(nextBgm){const old=bgm.src;bgm.src=nextBgm;nextBgm=null;setTimeout(()=>URL.revokeObjectURL(old),2000)}else bgm.currentTime=0;
+  if(music)bgm.play().catch(()=>{});renderBGM(v=>nextBgm=v)});
+ setTimeout(()=>renderBGM(v=>nextBgm=v),4000)});
 function setMusic(on){music=on;$('mus').setAttribute('aria-pressed',on);$('mus').textContent='Musik: '+(on?'nyala':'mati');clearInterval(mt);
  if(bgm){if(on){const pr=bgm.play();if(pr)pr.catch(()=>{music=false;$('mus').setAttribute('aria-pressed',false);$('mus').textContent='Musik: ketuk lagi'})}else bgm.pause();return}
  if(on&&audio()){nt=ac.currentTime+.05;mt=setInterval(sched,30)}}
@@ -274,15 +317,21 @@ function blip(){if(ac&&music)tone(880,ac.currentTime,.02,'square',.03)}
 /* ---------- MARKET ---------- */
 const NEWS_UP=['Paus misterius borong {c}! Harga melonjak','Bursa besar resmi listing {c}','{c} viral di Threads, pembeli berdatangan','Upgrade jaringan {c} sukses besar','Influencer kripto pamer beli {c}'];
 const NEWS_DN=['Rumor jaringan {c} diretas, panik jual','Developer {c} menghilang bawa dana','Paus buang {c} dalam jumlah besar','Regulator selidiki {c}','Bug ditemukan di dompet {c}'];
-function event(){const c=S.coins[Math.floor(Math.random()*S.coins.length)],up=Math.random()<.52,
- mag=(.1+Math.random()*(c.vol>.015?.25:.12))*(up?1:-1);c.boost=4;c.bm=(1+mag)**(1/4);
- const list=up?NEWS_UP:NEWS_DN,msg=list[Math.floor(Math.random()*list.length)].replace('{c}',c.sym);
- toast(`${msg} (${up?'+':''}${(mag*100).toFixed(0)}%)`,up?'up':'dn');$('newsTxt').textContent='BERITA: '+msg+' — RakaEx 24 jam';sfx(up?'pump':'dump')}
+const NEWS_MOON=['{c} diborong komunitas, MEROKET ke bulan!','Paus raksasa masuk {c}, harga gila-gilaan','{c} trending nomor 1 se-Indonesia'];
+const NEWS_RUG=['RUG PULL! Developer {c} kabur, harga ambruk','{c} dibuang massal setelah naik gila-gilaan'];
+function event(){const c=S.coins[Math.floor(Math.random()*S.coins.length)];let up=Math.random()<.52,mag,ticks=4,list,big=false;
+ const lift=c.price/c.base;
+ if(c.meme&&lift>15&&Math.random()<.45){up=false;mag=-(.6+Math.random()*.35);ticks=3;list=NEWS_RUG;big=true}
+ else if(c.meme&&Math.random()<.3){up=true;const r=Math.random();mag=r<.55?1+Math.random()*4:r<.85?5+Math.random()*45:r<.97?50+Math.random()*250:300+Math.random()*300;ticks=8+Math.floor(Math.random()*14);list=NEWS_MOON;big=true}
+ else{mag=(.1+Math.random()*(c.vol>.015?.25:.12))*(up?1:-1);list=up?NEWS_UP:NEWS_DN}
+ c.boost=ticks;c.bm=(1+mag)**(1/ticks);
+ const msg=list[Math.floor(Math.random()*list.length)].replace('{c}',c.sym);
+ toast(`${big&&up?'MOON: ':''}${msg} (${pf(mag*100)})`,up?'up':'dn');$('newsTxt').textContent='BERITA: '+msg+' — RakaEx 24 jam';sfx(up?'pump':'dump')}
 function tick(){if(paused||S.flags.dead)return;S.tick++;
- for(const c of S.coins){let m=1+rnd()*c.vol+.0002;if(c.boost>0){m*=c.bm;c.boost--}c.price=Math.max(c.price*m,1e-6);
+ for(const c of S.coins){let m=1+rnd()*c.vol+(c.meme?-.0004:.0002);if(c.boost>0){m*=c.bm;c.boost--}c.price=Math.max(c.price*m,1e-12);
   const k=c.k[c.k.length-1];if(S.tick%4==0){c.k.push({o:k.c,h:Math.max(k.c,c.price),l:Math.min(k.c,c.price),c:c.price});if(c.k.length>60)c.k.shift()}
   else{k.c=c.price;k.h=Math.max(k.h,c.price);k.l=Math.min(k.l,c.price)}}
- if(--S.next<=0){event();S.next=10+Math.floor(Math.random()*14)}
+ if(--S.next<=0){event();S.next=5+Math.floor(Math.random()*10)}
  if(S.tick%DAYTICKS==0){S.day++;S.cash-=FOOD;for(const c of S.coins)c.open=c.price;toast(`Hari ${S.day}: makan nasi warteg −Rp${rp(FOOD)}`)}
  story();render();if(S.tick%5==0)save()}
 function story(){const n=net();
@@ -307,6 +356,7 @@ document.querySelector('.pct').onclick=e=>{const p=+e.target.dataset.p;if(!p)ret
  $('amt').value=Math.floor(base*p/100).toLocaleString('id-ID');sellAll=mode=='sell'&&p==100;renderOrder()};
 function setMode(m){mode=m;$('tBuy').classList.toggle('on',m=='buy');$('tSell').classList.toggle('on',m=='sell');$('amt').value='';sellAll=false;renderOrder()}
 $('tBuy').onclick=()=>setMode('buy');$('tSell').onclick=()=>setMode('sell');
+$('mtabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;mf=b.dataset.f;for(const x of $('mtabs').children)x.setAttribute('aria-pressed',x===b);render()};
 $('coins').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.i;sellAll=false;render()};
 
 /* ---------- RENDER ---------- */
@@ -322,8 +372,10 @@ function render(){const c=S.coins[sel],n=net();
  $('day').textContent=S.day;$('cash').textContent=rp(S.cash);$('net').textContent=rp(n);$('net').className='num '+(n>=START?'up':'dn');
  const ch=(c.price/c.open-1)*100;
  $('cSym').textContent=c.sym+'/IDR';$('cName').textContent=c.name;$('cPrice').textContent='Rp'+rp(c.price);
- $('cChg').textContent=(ch>=0?'+':'')+ch.toFixed(2)+'% hari ini';$('cChg').className='num '+(ch>=0?'up':'dn');$('cPrice').className='num '+(ch>=0?'up':'dn');
- $('coins').innerHTML=S.coins.map((k,i)=>{const p=(k.price/k.open-1)*100;return `<button data-i="${i}" aria-pressed="${i==sel}"><span class="px" style="font-size:10px">${k.sym}</span><small class="num">Rp${rp(k.price)}</small><small class="num ${p>=0?'up':'dn'}">${p>=0?'+':''}${p.toFixed(2)}%</small></button>`}).join('');
+ $('cChg').textContent=pf(ch)+' hari ini';$('cChg').className='num '+(ch>=0?'up':'dn');$('cPrice').className='num '+(ch>=0?'up':'dn');
+ let li=S.coins.map((k,i)=>({k,i,p:(k.price/k.open-1)*100}));
+ if(mf=='meme')li=li.filter(x=>x.k.meme);if(mf=='gain')li.sort((a,b)=>b.p-a.p);if(mf=='lose')li.sort((a,b)=>a.p-b.p);
+ $('coins').innerHTML=li.map(({k,i,p})=>`<button data-i="${i}" aria-pressed="${i==sel}"><span><b>${k.sym}</b>${k.meme?'<span class="meme">MEME</span>':''}<small>${k.name}</small></span><span class="num" style="text-align:right">Rp${rp(k.price)}</span><span class="num pc ${p>=0?'up':'dn'}">${pf(p)}</span></button>`).join('');
  const h=S.coins.filter(k=>k.hold>0);
  $('hold').innerHTML=h.length?`<table><tr><th>Koin</th><th>Nilai</th><th>Untung/rugi</th></tr>${h.map(k=>{const v=k.hold*k.price,pl=v-k.hold*k.avg,pp=(k.price/k.avg-1)*100;
   return `<tr><td><b>${k.sym}</b><br><small style="color:var(--mut)" class="num">${qf(k.hold)}</small></td><td class="num">Rp${rp(v)}</td><td class="num ${pl>=0?'up':'dn'}">${pl>=0?'+':''}${rp(pl)}<br><small>${pp>=0?'+':''}${pp.toFixed(1)}%</small></td></tr>`}).join('')}</table>`
