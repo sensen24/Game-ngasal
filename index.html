@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dari Nol">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Dari Nol 2.0</title>
+<title>Dari Nol 2.1</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: game malam yang seru dan hangat — anak kos korban PHK mengejar mimpi lewat trading
@@ -54,15 +54,26 @@ main{max-width:1100px;margin:0 auto;padding:12px max(4vw,12px) 24px}
 .card h2{font-size:10px;margin:0 0 10px;color:var(--mut);line-height:1.6;letter-spacing:0}
 /* room */
 .room{position:relative;border-radius:16px;overflow:hidden;border:3px solid #0a0f22;box-shadow:0 0 0 1px var(--line);background:#000}
-.room svg{display:block;width:100%;height:auto;aspect-ratio:16/9;image-rendering:pixelated}
-#roomLbl{position:absolute;left:8px;top:8px;font-size:9px;background:#0b1126cc;padding:5px 7px;border-radius:6px}
-#moodTag{position:absolute;right:8px;top:8px;font-size:13px;background:#0b1126cc;padding:3px 9px;border-radius:6px;font-weight:700}
-.arm{animation:arm .35s steps(1) infinite}@keyframes arm{50%{transform:translateY(1px)}}
-.blink{animation:blink 4s steps(1) infinite}@keyframes blink{96%{opacity:0}}
-.spark{animation:spk 1.2s steps(2) infinite}@keyframes spk{50%{opacity:.1}}
-.drop{animation:drp .8s linear infinite}@keyframes drp{from{transform:translateY(0);opacity:1}to{transform:translateY(8px);opacity:0}}
-.tail{animation:tl 1s steps(2) infinite}@keyframes tl{50%{transform:translateY(-1px)}}
-.tw{animation:twk 2s steps(2) infinite}@keyframes twk{50%{opacity:.25}}
+.room svg{display:block;width:100%;height:auto;aspect-ratio:16/9}
+#roomLbl{position:absolute;left:8px;top:8px;font-size:9px;background:#0b1126cc;padding:5px 7px;border-radius:6px;backdrop-filter:blur(4px)}
+#moodTag{position:absolute;right:8px;top:8px;font-size:13px;background:#0b1126cc;padding:3px 9px;border-radius:6px;font-weight:700;backdrop-filter:blur(4px)}
+.room svg *{transform-box:fill-box}
+.tp1{animation:tp .32s steps(1) infinite}.tp2{animation:tp .32s steps(1) infinite .16s}@keyframes tp{50%{transform:translateY(-1.3px)}}
+.breath{animation:br 3.4s ease-in-out infinite}@keyframes br{50%{transform:translateY(.7px)}}
+.blink{transform-origin:center;animation:blink 4.2s infinite}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.spark{transform-origin:center;animation:spk 1.4s ease-in-out infinite}@keyframes spk{50%{opacity:.15;transform:scale(.6)}}
+.bob{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-2px)}}
+.rain{animation:rain .55s linear infinite}@keyframes rain{from{transform:translateY(-10px)}to{transform:translateY(70px)}}
+.steam{animation:stm 2.6s ease-in-out infinite}@keyframes stm{0%{opacity:0;transform:translateY(3px)}40%{opacity:.7}100%{opacity:0;transform:translateY(-7px)}}
+.tail{transform-origin:100% 100%;animation:tl 1.8s ease-in-out infinite}@keyframes tl{50%{transform:rotate(-16deg)}}
+.zz{animation:zz 2.6s ease-in-out infinite}@keyframes zz{0%{opacity:0;transform:translate(0,0)}50%{opacity:1}100%{opacity:0;transform:translate(4px,-8px)}}
+.tw{animation:twk 2.2s ease-in-out infinite}@keyframes twk{50%{opacity:.25}}
+#card{position:fixed;inset:0;z-index:32;background:radial-gradient(circle at 50% 42%,#26306b 0,#0b1126 55%,#03050f 100%);display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;cursor:pointer}
+#card.on{display:flex;animation:cin .7s ease}
+@keyframes cin{from{opacity:0;letter-spacing:.3em}to{opacity:1}}
+#cardN{font-size:12px;color:var(--acc)}#cardT{font-size:clamp(20px,6.5vw,34px);line-height:1.45;max-width:640px;text-shadow:3px 3px 0 #000}
+#card .cl{width:min(60vw,260px);height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+#card small{color:var(--mut);font-size:12px;margin-top:10px;animation:twk 1.4s infinite}
 /* missions & news */
 .mis{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
 .mis:first-of-type{border-top:0}
@@ -143,7 +154,7 @@ body.shake main,body.shake header{animation:shk .45s}
 #dlg{position:fixed;inset:0;z-index:30;background:#050815aa;display:none;align-items:flex-end;justify-content:center;padding:16px 12px calc(16px + env(safe-area-inset-bottom))}
 #dlg.on{display:flex}
 .box{width:min(100%,720px);background:#0f1733;border:3px solid var(--ink);border-radius:6px;box-shadow:0 0 0 4px #0b1126,0 10px 40px #000a;padding:14px;display:grid;grid-template-columns:76px 1fr;gap:12px;cursor:pointer;animation:pop .2s}
-.box svg{width:76px;height:76px;border:2px solid var(--line);border-radius:6px}
+.box svg{width:76px;height:76px;border-radius:14px;box-shadow:0 4px 14px #0008}
 #who{font-size:10px;color:var(--acc);margin-bottom:8px;line-height:1.6}
 #txt{margin:0;font-size:17px;min-height:80px}
 #nx{grid-column:1/-1;text-align:right;font-size:9px;color:var(--mut);animation:twk 1s steps(2) infinite}
@@ -170,7 +181,7 @@ body.shake main,body.shake header{animation:shk .45s}
 .sbox h3{margin:0 0 4px;font-size:12px}
 .sbox button{width:100%;text-align:left;padding:0 14px}
 #tesOut{font-size:13px;color:var(--mut)}
-@media(prefers-reduced-motion:reduce){#ticker span{animation:none;padding-left:0}.arm,.spark,.drop,.tail,.tw,.blink{animation:none}}
+@media(prefers-reduced-motion:reduce){#ticker span{animation:none;padding-left:0}.tp1,.tp2,.breath,.spark,.bob,.rain,.steam,.tail,.zz,.tw,.blink{animation:none}}
 </style>
 </head>
 <body>
@@ -182,7 +193,7 @@ body.shake main,body.shake header{animation:shk .45s}
     <p>Di-PHK dengan pesangon 10 juta. Satu aplikasi trading. Satu mimpi: rumah untuk Ibu.</p>
     <button id="bCont" class="big">LANJUTKAN</button>
     <button id="bNew" class="big alt">MAIN BARU</button>
-    <small>Versi 2.0 · Game simulasi. Semua koin, harga, dan berita fiktif — bukan saran investasi.</small>
+    <small>Versi 2.1 · Game simulasi. Semua koin, harga, dan berita fiktif — bukan saran investasi.</small>
   </div>
 </div>
 
@@ -200,7 +211,7 @@ body.shake main,body.shake header{animation:shk .45s}
 
 <main>
   <section class="tab on" id="t-home">
-    <div class="room"><svg id="roomSvg" viewBox="0 0 160 90" shape-rendering="crispEdges"></svg><div id="roomLbl" class="px">KAMAR KOS</div><div id="moodTag"></div></div>
+    <div class="room"><svg id="roomSvg" viewBox="0 0 320 180"></svg><div id="roomLbl" class="px">KAMAR KOS</div><div id="moodTag"></div></div>
     <div class="card"><h2 class="px">MISI</h2><div id="missions"></div></div>
     <div class="card"><h2 class="px">BERITA TERBARU</h2><div id="newsList"></div></div>
     <div class="card"><h2 class="px">RINGKASAN</h2><div class="sg" id="summary"></div></div>
@@ -271,9 +282,12 @@ body.shake main,body.shake header{animation:shk .45s}
 
 <div id="dlg" role="dialog" aria-modal="true"><div class="box" id="box"><div id="ava"></div><div><div class="px" id="who"></div><p id="txt"></p></div><div id="choices" hidden></div><div class="px" id="nx">KETUK UNTUK LANJUT ▸</div></div></div>
 
+<div id="card" role="dialog" aria-modal="true"><div class="cl"></div><div class="px" id="cardN"></div><div class="px" id="cardT"></div><div class="cl"></div><small>Ketuk untuk lanjut</small></div>
+
 <div id="set" role="dialog" aria-modal="true"><div class="sbox">
   <h3 class="px">PENGATURAN</h3>
   <button id="sMus">Musik: nyala</button>
+  <button id="sStyle">Gaya musik</button>
   <button id="sVo">Suara karakter</button>
   <button id="sTes">Tes suara</button><div id="tesOut"></div>
   <button id="sTitle">Kembali ke layar judul</button>
@@ -369,36 +383,49 @@ function sfx(k){if(!ac)return;const t=ac.currentTime;
  if(k=='dump')tone(900,t,.6,'sawtooth',.06,120);
  if(k=='liq'){tone(120,t,.7,'sawtooth',.18,40);tone(80,t,.9,'square',.12,30)}
  if(k=='mission')[523,659,784,1047].forEach((f,i)=>tone(f,t+i*.08,.18,'square',.08));
+ if(k=='chapter'){tone(220,t,.8,'triangle',.12);tone(330,t+.15,.8,'triangle',.1);tone(440,t+.3,1.2,'triangle',.08)}
  if(k=='click')tone(700,t,.04,'square',.05);
  if(k=='err')tone(140,t,.2,'square',.1)}
-/* musik lo-fi santai, dirender jadi WAV & diputar lewat <audio> (andal di iPhone), lagu baru tiap selesai */
-const LOFI=[[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]],[[50,53,57,60],[55,59,62,65],[48,52,55,59],[57,60,64,67]],[[57,60,64,67],[50,53,57,60],[55,59,62,65],[48,52,55,59]],[[53,57,60,64],[55,59,62,65],[52,55,59,62],[57,60,64,67]]];
-const SCALE=[72,74,76,79,81,84,86,88];
-function renderBGM(cb,bars){const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!OAC||rendering)return;rendering=true;
- const sr=22050,beat=60/72,len=Math.floor(sr*bars*4*beat);let oc;try{oc=new OAC(1,len,sr)}catch(e){rendering=false;return}
+/* musik: dirender jadi WAV & diputar lewat <audio> (andal di iPhone). Dua gaya: lo-fi santai & synthwave malam, dengan gema (reverb). Lagu baru tiap selesai. */
+let musStyle='mix',trackN=0;try{musStyle=localStorage.getItem('darinol-ms')||'mix'}catch(e){}
+const styleFor=()=>musStyle=='mix'?(trackN++%2?'synth':'lofi'):musStyle;
+function renderBGM(cb,bars,style){const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!OAC||rendering)return;rendering=true;style=style||styleFor();
+ const syn=style=='synth',sr=22050,beat=60/(syn?100:74),len=Math.floor(sr*bars*4*beat);let oc;try{oc=new OAC(1,len,sr)}catch(e){rendering=false;return}
  let seed=(Date.now()%100000)+11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
- const lp=oc.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;const m=oc.createGain();m.gain.value=.8;lp.connect(m);m.connect(oc.destination);
- const keys=oc.createBiquadFilter();keys.type='lowpass';keys.frequency.value=1500;keys.connect(lp);
+ const out=oc.createGain();out.gain.value=syn?.5:.8;const lp=oc.createBiquadFilter();lp.type='lowpass';lp.frequency.value=syn?7000:3400;lp.connect(out);out.connect(oc.destination);
+ const cv=oc.createConvolver(),ir=oc.createBuffer(1,Math.floor(sr*2.6),sr),irD=ir.getChannelData(0);for(let i=0;i<irD.length;i++)irD[i]=(R()*2-1)*Math.pow(1-i/irD.length,3.2);cv.buffer=ir;const rv=oc.createGain();rv.gain.value=syn?.32:.26;cv.connect(rv);rv.connect(lp);
+ const bus=(f,q)=>{const b=oc.createBiquadFilter();b.type='lowpass';b.frequency.value=f;if(q)b.Q.value=q;b.connect(lp);return b};
  const env=(t,a,v,d)=>{const g=oc.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);return g};
- const osc=(type,f,t,d,g,dest,det)=>{const o=oc.createOscillator();o.type=type;o.frequency.value=f;if(det)o.detune.value=det;o.connect(g);g.connect(dest);o.start(t);o.stop(t+d+.05)};
- const ep=(f,t,d,v)=>{osc('sine',f,t,d,env(t,.015,v,d),keys);osc('triangle',f,t,d,env(t,.02,v*.35,d*.7),keys,7)};
- const nb=oc.createBuffer(1,Math.floor(sr*.3),sr),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=R()*2-1;
- const noise=(t,type,f,v,d)=>{const x=oc.createBufferSource(),fl=oc.createBiquadFilter(),g=env(t,.003,v,d);fl.type=type;fl.frequency.value=f;x.buffer=nb;x.connect(fl);fl.connect(g);g.connect(lp);x.start(t);x.stop(t+d+.05)};
- const kick=(t,v)=>{const o=oc.createOscillator(),g=env(t,.004,v,.35);o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(42,t+.18);o.connect(g);g.connect(lp);o.start(t);o.stop(t+.4)};
- const sw=beat*.58;let prog=LOFI[Math.floor(R()*4)],last=4;
- for(let bar=0;bar<bars;bar++){const t0=bar*4*beat;if(bar%8==0)prog=LOFI[Math.floor(R()*4)];const ch=prog[bar%4],intro=bar<2,outro=bar>=bars-1;
-  const vel=.05+R()*.015;ch.forEach((n,j)=>ep(mtof(n),t0+j*.03,beat*3.6,vel));
-  if(R()<.5)ch.slice(1).forEach((n,j)=>ep(mtof(n),t0+2.5*beat+j*.03,beat*1.4,vel*.55));
-  osc('sine',mtof(ch[0]-24),t0,beat*1.8,env(t0,.02,.32,beat*1.8),lp);
-  osc('sine',mtof((R()<.5?ch[0]:ch[2])-24),t0+2.5*beat,beat*1.2,env(t0+2.5*beat,.02,.26,beat*1.2),lp);
-  if(!intro&&!outro){kick(t0,.5);kick(t0+1.5*beat+(R()<.5?sw-beat*.5:0),.38);if(R()<.4)kick(t0+2.5*beat,.3);
-   noise(t0+beat,'bandpass',1700,.13,.18);noise(t0+3*beat,'bandpass',1700,.13,.18);
-   for(let q=0;q<4;q++){noise(t0+q*beat,'highpass',7000,.035,.05);noise(t0+q*beat+sw,'highpass',7000,.022,.04)}}
-  const dens=intro?0:bar%8<4?.35:.55;
-  for(let q=0;q<8;q++){if(R()>dens)continue;const tt=t0+Math.floor(q/2)*beat+(q%2?sw:0);
-   last=Math.max(0,Math.min(SCALE.length-1,last+Math.floor(R()*5)-2));const d=beat*(R()<.3?1.5:.7);
-   osc('triangle',mtof(SCALE[last]),tt,d,env(tt,.02,.045,d),keys);osc('sine',mtof(SCALE[last]+12),tt,d*.6,env(tt,.01,.012,d*.6),keys)}}
- for(let i=0;i<bars*6;i++){const t=R()*len/sr;noise(t,'highpass',3000,.02+R()*.03,.01)}
+ const play=(type,f,t,d,g,dest,det,wet)=>{const o=oc.createOscillator();o.type=type;o.frequency.value=f;if(det)o.detune.value=det;o.connect(g);g.connect(dest);if(wet){const s=oc.createGain();s.gain.value=wet;g.connect(s);s.connect(cv)}o.start(t);o.stop(t+d+.05)};
+ const nb=oc.createBuffer(1,Math.floor(sr*.4),sr),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=R()*2-1;
+ const noise=(t,type,f,v,d,wet)=>{const x=oc.createBufferSource(),fl=oc.createBiquadFilter(),g=env(t,.002,v,d);fl.type=type;fl.frequency.value=f;x.buffer=nb;x.connect(fl);fl.connect(g);g.connect(lp);if(wet){const s=oc.createGain();s.gain.value=wet;g.connect(s);s.connect(cv)}x.start(t);x.stop(t+d+.05)};
+ const kick=(t,v)=>{const o=oc.createOscillator(),g=env(t,.003,v,.42);o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.15);o.connect(g);g.connect(lp);o.start(t);o.stop(t+.45);noise(t,'highpass',2500,v*.12,.015)};
+ const snare=(t,v,wet)=>{noise(t,'bandpass',1900,v,.22,wet);play('triangle',185,t,.12,env(t,.002,v*.7,.12),lp,0,wet)};
+ const hat=(t,v)=>noise(t,'highpass',8000,v,.04);
+ if(syn){const PA=[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],PB=[[50,53,57],[53,57,60],[48,52,55],[52,55,59]],mel=[69,72,74,76,79,81,84];
+  const pad=bus(1200),arpF=bus(2600,3),bassF=bus(520,5),lead=bus(3200);let prog=PA,mi=3;
+  for(let bar=0;bar<bars;bar++){const t0=bar*4*beat;if(bar%8==0)prog=R()<.5?PA:PB;const ch=prog[bar%4],intro=bar<2,hook=Math.floor(bar/8)%2==1;
+   ch.forEach(n=>[-10,10].forEach(det=>play('sawtooth',mtof(n),t0,beat*4,env(t0,.7,.03,beat*4.3),pad,det,.5)));
+   if(!intro)for(let e=0;e<8;e++){const t=t0+e*beat/2;play('sawtooth',mtof(ch[0]-24),t,beat*.45,env(t,.005,.2,beat*.42),bassF)}
+   for(let s=0;s<16;s++){const t=t0+s*beat/4,n=ch[s%3]+12+12*(Math.floor(s/6)%2);play('square',mtof(n),t,beat*.22,env(t,.003,.045,beat*.22),arpF,0,.35)}
+   if(!intro){for(let q=0;q<4;q++)kick(t0+q*beat,.62);snare(t0+beat,.3,.6);snare(t0+3*beat,.3,.6);for(let e=0;e<8;e++)hat(t0+e*beat/2,e%2?.06:.03);
+    if(bar%8==7)for(let k=0;k<4;k++){const t=t0+3*beat+k*beat/4;play('sine',230-k*35,t,.22,env(t,.003,.3,.22),lp,0,.4)}}
+   if(hook&&!intro)for(let q=0;q<8;q++){if(R()<.4)continue;const t=t0+q*beat/2;mi=Math.max(0,Math.min(mel.length-1,mi+Math.floor(R()*3)-1));const d=beat*(R()<.4?1:.5);
+    play('sawtooth',mtof(mel[mi]),t,d,env(t,.01,.045,d),lead,6,.6);play('sawtooth',mtof(mel[mi]),t,d,env(t,.01,.035,d),lead,-7,.6)}}}
+ else{const LO=[[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]],[[50,53,57,60],[55,59,62,65],[48,52,55,59],[57,60,64,67]],[[57,60,64,67],[50,53,57,60],[55,59,62,65],[48,52,55,59]],[[53,57,60,64],[55,59,62,65],[52,55,59,62],[57,60,64,67]]],SC=[72,74,76,79,81,84,86,88];
+  const keys=bus(1600),padB=bus(800);const sw=beat*.58;let prog=LO[Math.floor(R()*4)],last=4;
+  const ep=(f,t,d,v)=>{play('sine',f,t,d,env(t,.012,v,d),keys,R()*6-3,.35);play('triangle',f,t,d,env(t,.02,v*.3,d*.7),keys,8,.2);play('sine',f*2,t,d*.4,env(t,.005,v*.12,d*.4),keys)};
+  for(let bar=0;bar<bars;bar++){const t0=bar*4*beat;if(bar%8==0)prog=LO[Math.floor(R()*4)];const ch=prog[bar%4],intro=bar<2,outro=bar>=bars-1;
+   const vel=.05+R()*.015;ch.forEach((n,j)=>ep(mtof(n),t0+j*.035,beat*3.6,vel));
+   if(R()<.5)ch.slice(1).forEach((n,j)=>ep(mtof(n),t0+2.5*beat+j*.03,beat*1.4,vel*.55));
+   ch.forEach(n=>play('sine',mtof(n-12),t0,beat*4,env(t0,.8,.012,beat*4.2),padB,0,.5));
+   play('sine',mtof(ch[0]-24),t0,beat*1.8,env(t0,.02,.3,beat*1.8),lp);play('sine',mtof((R()<.5?ch[0]:ch[2])-24),t0+2.5*beat,beat*1.2,env(t0+2.5*beat,.02,.24,beat*1.2),lp);
+   if(!intro&&!outro){kick(t0,.48);kick(t0+1.5*beat+(R()<.5?sw-beat*.5:0),.36);if(R()<.4)kick(t0+2.5*beat,.28);snare(t0+beat,.12,.4);snare(t0+3*beat,.12,.4);
+    for(let q=0;q<4;q++){hat(t0+q*beat,.035);hat(t0+q*beat+sw,.022)}}
+   const dens=intro?0:bar%8<4?.35:.55;
+   for(let q=0;q<8;q++){if(R()>dens)continue;const tt=t0+Math.floor(q/2)*beat+(q%2?sw:0);last=Math.max(0,Math.min(SC.length-1,last+Math.floor(R()*5)-2));const d=beat*(R()<.3?1.5:.7);
+    play('triangle',mtof(SC[last]),tt,d,env(tt,.02,.045,d),keys,0,.45);play('sine',mtof(SC[last]+12),tt,d*.6,env(tt,.01,.012,d*.6),keys)}}
+  for(let i=0;i<bars*6;i++){const t=R()*len/sr;noise(t,'highpass',3000,.02+R()*.03,.01)}}
  let got=false;const done=buf=>{if(got||!buf)return;got=true;rendering=false;cb(URL.createObjectURL(wav(buf.getChannelData(0),sr)))};
  oc.oncomplete=e=>done(e.renderedBuffer);try{const pr=oc.startRendering();if(pr&&pr.then)pr.then(done).catch(()=>{rendering=false})}catch(e){rendering=false}}
 renderBGM(u=>{bgm=new Audio(u);bgm.preload='auto';bgm.setAttribute('playsinline','');bgm.load();
@@ -406,6 +433,9 @@ renderBGM(u=>{bgm=new Audio(u);bgm.preload='auto';bgm.setAttribute('playsinline'
  bgm.addEventListener('ended',()=>{if(nextBgm){const old=bgm.src;bgm.src=nextBgm;nextBgm=null;setTimeout(()=>URL.revokeObjectURL(old),2000)}else bgm.currentTime=0;
   if(music)bgm.play().catch(()=>{});renderBGM(v=>nextBgm=v,24)});
  setTimeout(()=>renderBGM(v=>nextBgm=v,24),4000)},8);
+const MSL={mix:'Gaya musik: campur',lofi:'Gaya musik: lo-fi santai',synth:'Gaya musik: synthwave malam'};
+function setStyle(s){musStyle=s;try{localStorage.setItem('darinol-ms',s)}catch(e){}$('sStyle').textContent=MSL[s];
+ if(s!='mix'){nextBgm=null;const go=()=>renderBGM(u=>{if(bgm){const old=bgm.src;bgm.src=u;if(music)bgm.play().catch(()=>{});setTimeout(()=>URL.revokeObjectURL(old),2000)}},8,s);if(rendering){const w=setInterval(()=>{if(!rendering){clearInterval(w);go()}},300)}else go()}}
 function setMusic(on){music=on;musPref=on;try{localStorage.setItem('darinol-mus',on?'1':'0')}catch(e){}$('sMus').textContent='Musik: '+(on?'nyala':'mati');
  if(bgm){if(on)bgm.play().catch(()=>{});else bgm.pause()}}
 function kickAudio(){gest=true;audio();voxPrime();if(musPref&&bgm&&bgm.paused){music=true;bgm.play().catch(()=>{})}if(cur&&!spoken)speak()}
@@ -414,7 +444,7 @@ function kickAudio(){gest=true;audio();voxPrime();if(musPref&&bgm&&bgm.paused){m
 /* ---------- VOICE ---------- */
 const TTS=window.speechSynthesis;let voMode='tts',idv=[],vox=null,voxOk=false,ttsTimer=null,cur=null,spoken=false;
 try{voMode=localStorage.getItem('darinol-vm')||'tts'}catch(e){}if(!TTS&&voMode=='tts')voMode='game';
-const VP={Raka:{p:.8,r:1.02,v:0,f:165},Dimas:{p:1.15,r:1.15,v:1,f:230},Ibu:{p:1.3,r:.88,v:2,f:300},Narator:{p:.7,r:.95,v:3,f:125},Sinta:{p:1.4,r:1,v:2,f:330},'Om Hendra':{p:.9,r:1.25,v:1,f:190},'Pak Bos':{p:.6,r:.9,v:0,f:120},'Bang Kumis':{p:.5,r:.95,v:0,f:105},'Bu Kos':{p:1.2,r:1.1,v:2,f:280}};
+const VP={Raka:{p:.8,r:1.02,v:0,f:165},Dimas:{p:1.15,r:1.15,v:1,f:230},Ibu:{p:1.3,r:.88,v:2,f:300},Narator:{p:.7,r:.95,v:3,f:125},Sinta:{p:1.4,r:1,v:2,f:330},'Om Hendra':{p:.9,r:1.25,v:1,f:190},'Pak Bos':{p:.6,r:.9,v:0,f:120},'Bang Kumis':{p:.5,r:.95,v:0,f:105},'Bu Kos':{p:1.2,r:1.1,v:2,f:280},Kevin:{p:1.2,r:1.2,v:1,f:210}};
 function pickVoices(){if(!TTS)return;const all=TTS.getVoices();idv=all.filter(v=>/^id|ind/i.test(v.lang));if(!idv.length)idv=all.filter(v=>/indones/i.test(v.name))}
 if(TTS){pickVoices();try{TTS.addEventListener('voiceschanged',pickVoices)}catch(e){TTS.onvoiceschanged=pickVoices}}
 function voxPrime(){if(voxOk)return;try{vox=vox||new Audio();vox.setAttribute('playsinline','');vox.src=URL.createObjectURL(wav(new Float32Array(2205),22050));const pr=vox.play();if(pr)pr.then(()=>{voxOk=true}).catch(()=>{});else voxOk=true}catch(e){}}
@@ -437,39 +467,68 @@ function speak(l){l=l||cur;if(!l||!gest||voMode=='off')return;if(l===cur)spoken=
 const VOL={tts:'Suara karakter: bicara (suara HP)',game:'Suara karakter: gaya game',off:'Suara karakter: mati'};
 function setVo(m){voMode=m;$('sVo').textContent=VOL[m];try{localStorage.setItem('darinol-vm',m)}catch(e){}if(m!='tts'&&TTS)TTS.cancel()}
 
-/* ---------- AVATARS ---------- */
-const AV={Raka:{s:'#c98b5e',h:'#1b1b1b',st:'short',t:'#ff7a45'},Ibu:{s:'#d9a27a',h:'#2f8f6a',st:'hijab',t:'#2f8f6a'},Dimas:{s:'#b97a4f',h:'#2b6cff',st:'cap',t:'#ffd27a'},
- Sinta:{s:'#e0ad86',h:'#5a3220',st:'long',t:'#3aa876',x:'apron'},'Om Hendra':{s:'#d1a07a',h:'#111',st:'slick',t:'#7a1f3d',x:'glasses chain'},
- 'Pak Bos':{s:'#c4926a',h:'#c4926a',st:'bald',t:'#6b7280',x:'mustache'},'Bang Kumis':{s:'#a8714a',h:'#111',st:'short',t:'#222',x:'mustache glasses'},'Bu Kos':{s:'#d9a27a',h:'#8a3b8f',st:'hijab',t:'#e0b84c'}};
-function avatar(w){const a=AV[w],R=(x,y,ww,hh,c)=>`<rect x="${x}" y="${y}" width="${ww}" height="${hh}" fill="${c}"/>`;
- if(!a)return `<svg viewBox="0 0 16 16" shape-rendering="crispEdges">${R(0,0,16,16,'#1d2750')}${R(4,3,8,10,'#eef1ff')}${R(5,5,6,1,'#151d3d')}${R(5,7,6,1,'#151d3d')}${R(5,9,4,1,'#151d3d')}${R(8,3,1,10,'#ff7a45')}</svg>`;
- let g=R(0,0,16,16,'#1d2750')+R(3,12,10,4,a.t);
- if(a.st=='hijab')g+=R(3,2,10,11,a.h);if(a.st=='long')g+=R(3,3,10,10,a.h);
- g+=R(4,4,8,8,a.s);
- if(a.st=='short')g+=R(4,2,8,3,a.h)+R(3,3,1,4,a.h)+R(12,3,1,4,a.h);
- if(a.st=='slick')g+=R(4,2,8,2,a.h)+R(4,4,2,1,a.h);
- if(a.st=='hijab')g+=R(4,3,8,2,a.h);if(a.st=='long')g+=R(4,3,8,2,a.h)+R(4,5,1,2,a.h);
- if(a.st=='cap')g+=R(3,2,10,2,a.h)+R(11,3,4,1,a.h)+R(4,4,8,1,'#1b1b1b');
- if(a.st=='bald')g+=R(4,4,8,1,'#b07f58');
- g+=R(6,7,1,2,'#111')+R(9,7,1,2,'#111')+R(7,10,2,1,'#7a3b2a');
- const x=a.x||'';if(x.includes('glasses'))g+=R(5,7,3,2,'#111')+R(8,7,3,2,'#111');
- if(x.includes('mustache'))g+=R(5,9,6,1,'#2a1a10');if(x.includes('chain'))g+=R(6,13,4,1,'#ffd27a');if(x.includes('apron'))g+=R(5,13,6,3,'#eef1ff');
- return `<svg viewBox="0 0 16 16" shape-rendering="crispEdges">${g}</svg>`}
-
+/* ---------- AVATARS (potret vektor) ---------- */
+const PT={Raka:{bg:['#ff9a6b','#c2410c'],skin:'#c98b5e',hair:'#1b1b1b',st:'raka',cl:'#ff7a45'},
+ Dimas:{bg:['#7aa2ff','#2b4fd8'],skin:'#b97a4f',hair:'#1b1b1b',st:'cap',cl:'#ffd27a',cap:'#2b6cff'},
+ Ibu:{bg:['#8fe0b4','#2f8f6a'],skin:'#d9a27a',st:'hijab',hj:'#2f8f6a',cl:'#2f8f6a'},
+ Sinta:{bg:['#ffbfd0','#d9467a'],skin:'#e6b38e',hair:'#5a3220',st:'long',cl:'#3aa876',x:'apron'},
+ 'Om Hendra':{bg:['#ffe08a','#a8741a'],skin:'#d1a07a',hair:'#111',st:'slick',cl:'#7a1f3d',x:'shades chain'},
+ 'Pak Bos':{bg:['#d3d7ea','#6b7280'],skin:'#c4926a',hair:'#666',st:'bald',cl:'#6b7280',x:'mustache'},
+ 'Bang Kumis':{bg:['#9a9a9a','#2a2a2a'],skin:'#a8714a',hair:'#111',st:'short',cl:'#1b1b1b',x:'mustache shades'},
+ 'Bu Kos':{bg:['#ffe9a3','#d99a1c'],skin:'#d9a27a',st:'hijab',hj:'#8a3b8f',cl:'#e0b84c'},
+ Kevin:{bg:['#b5f3ff','#1795bd'],skin:'#e3b48c',hair:'#e8c26a',st:'spiky',cl:'#111',x:'chain'}};
+let avN=0;
+function emo(t){if(/sial|hilang|maaf|habis|bangkrut|buram|kecewa|hampa|\.\.\.$|nangis|brengsek|padam/i.test(t))return 'sad';if(/!|gila|mantap|alhamdulillah|hehe|hahaha|selamat|berhasil/i.test(t))return 'happy';return 'ok'}
+function avatar(w,t=''){const a=PT[w],id='pg'+(avN++);
+ if(!a)return `<svg viewBox="0 0 100 100"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4380"/><stop offset="1" stop-color="#151d3d"/></linearGradient></defs><rect width="100" height="100" rx="14" fill="url(#${id})"/><path d="M26 30 Q38 26 50 32 Q62 26 74 30 V72 Q62 68 50 74 Q38 68 26 72Z" fill="#eef1ff"/><path d="M50 32 V74" stroke="#ff7a45" stroke-width="2.5"/><path d="M32 40 h12 M32 48 h12 M32 56 h10 M56 40 h12 M56 48 h12 M56 56 h9" stroke="#9aa3cc" stroke-width="2"/></svg>`;
+ const e=emo(t),H=a.hair||'#333';
+ let g=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a.bg[0]}"/><stop offset="1" stop-color="${a.bg[1]}"/></linearGradient></defs><rect width="100" height="100" rx="14" fill="url(#${id})"/><circle cx="78" cy="22" r="26" fill="#fff" opacity=".12"/>`;
+ if(a.st=='long')g+=`<path d="M28 46 Q25 15 50 15 Q75 15 72 46 L77 88 L23 88Z" fill="${H}"/>`;
+ if(a.st=='hijab')g+=`<path d="M25 50 Q25 13 50 13 Q75 13 75 50 L84 100 L16 100Z" fill="${a.hj}"/>`;
+ g+=`<path d="M12 100 Q14 75 38 71 L62 71 Q86 75 88 100Z" fill="${a.cl}"/>`;
+ if(a.st=='hijab')g+=`<path d="M20 100 Q22 68 50 64 Q78 68 80 100Z" fill="${a.hj}"/><path d="M32 82 Q50 92 68 82" stroke="#0002" stroke-width="2" fill="none"/>`;
+ else g+=`<rect x="43" y="56" width="14" height="18" rx="6" fill="${a.skin}"/><path d="M43 64 Q50 71 57 64 V69 Q50 75 43 69Z" fill="#0002"/>`;
+ if(a.st!='hijab')g+=`<ellipse cx="33" cy="46" rx="3.5" ry="5" fill="${a.skin}"/><ellipse cx="67" cy="46" rx="3.5" ry="5" fill="${a.skin}"/>`;
+ g+=a.st=='hijab'?`<ellipse cx="50" cy="45" rx="15" ry="17.5" fill="${a.skin}"/>`:`<ellipse cx="50" cy="43" rx="17" ry="20" fill="${a.skin}"/>`;
+ const HS={raka:`<path d="M32 42 Q29 18 50 18 Q71 18 68 42 Q66 31 60 29 Q54 36 44 30 Q38 33 32 42Z" fill="${H}"/><path d="M47 19 q-6 6 -4 12" stroke="#3a3a3a" stroke-width="1.4" fill="none"/>`,
+  short:`<path d="M33 38 Q33 21 50 21 Q67 21 67 38 Q60 29 50 29 Q40 29 33 38Z" fill="${H}"/>`,
+  spiky:`<path d="M32 38 L34 22 L40 28 L44 16 L50 25 L56 15 L60 27 L66 21 L68 38 Q60 30 50 31 Q40 30 32 38Z" fill="${H}"/>`,
+  slick:`<path d="M33 37 Q33 20 52 20 Q68 21 67 37 Q60 27 46 28 Q38 29 33 37Z" fill="${H}"/><path d="M42 24 q8 -3 18 1" stroke="#fff5" stroke-width="1.5" fill="none"/>`,
+  bald:`<rect x="32" y="38" width="5" height="10" rx="2" fill="${H}"/><rect x="63" y="38" width="5" height="10" rx="2" fill="${H}"/><ellipse cx="44" cy="28" rx="6" ry="3" fill="#fff" opacity=".25"/>`,
+  long:`<path d="M33 41 Q33 21 50 21 Q67 21 67 41 Q58 27 50 32 Q42 27 33 41Z" fill="${H}"/>`,
+  cap:`<path d="M31 37 Q31 17 50 17 Q69 17 69 37Z" fill="${a.cap}"/><path d="M52 34 L82 36 Q80 41 66 40 L52 38Z" fill="${a.cap}"/><circle cx="50" cy="26" r="3" fill="#ffd27a"/><path d="M33 38 h34" stroke="#0003" stroke-width="2"/>`,
+  hijab:`<path d="M34 42 Q35 26 50 26 Q65 26 66 42" stroke="#0002" stroke-width="2" fill="none"/>`};
+ g+=HS[a.st]||'';
+ const brows=e=='sad'?'M39 38 l8 2.5 M61 38 l-8 2.5':e=='happy'?'M39 39 q4 -3 8 0 M53 39 q4 -3 8 0':'M39 39.5 q4 -1.5 8 0 M53 39.5 q4 -1.5 8 0';
+ if(a.st!='hijab'||1)g+=`<path d="${brows}" stroke="${a.st=='hijab'?'#3a2a20':H=='#e8c26a'?'#b8862b':H}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+ g+=e=='happy'?`<path d="M40 47 q3 -3.5 6 0 M54 47 q3 -3.5 6 0" stroke="#1b1b1b" stroke-width="2.2" fill="none" stroke-linecap="round"/>`:`<ellipse cx="43" cy="46" rx="2.6" ry="${e=='sad'?2.4:3.2}" fill="#1b1b1b"/><ellipse cx="57" cy="46" rx="2.6" ry="${e=='sad'?2.4:3.2}" fill="#1b1b1b"/><circle cx="44" cy="45" r=".9" fill="#fff"/><circle cx="58" cy="45" r=".9" fill="#fff"/>`;
+ g+=`<path d="M50 48 q-2.5 4 1 5" stroke="#0003" stroke-width="1.4" fill="none"/><ellipse cx="39" cy="53" rx="3.5" ry="1.8" fill="#ff8fa3" opacity="${e=='happy'?.55:.25}"/><ellipse cx="61" cy="53" rx="3.5" ry="1.8" fill="#ff8fa3" opacity="${e=='happy'?.55:.25}"/>`;
+ g+=e=='happy'?`<path d="M44 55 q6 7 12 0Z" fill="#7a2b2a"/><path d="M45.5 55.5 h9" stroke="#fff" stroke-width="1.2"/>`:e=='sad'?`<path d="M45 59 q5 -4 10 0" stroke="#7a3b2a" stroke-width="2" fill="none" stroke-linecap="round"/>`:`<path d="M45 56 q5 3 10 0" stroke="#7a3b2a" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+ const x=a.x||'';
+ if(x.includes('shades'))g+=`<rect x="35.5" y="41.5" width="13" height="8" rx="3" fill="#111"/><rect x="51.5" y="41.5" width="13" height="8" rx="3" fill="#111"/><path d="M48.5 45 h3" stroke="#111" stroke-width="1.6"/><path d="M38 43.5 l4 0" stroke="#fff6" stroke-width="1.2"/>`;
+ if(x.includes('mustache'))g+=`<path d="M41 53.5 Q50 48.5 59 53.5 Q50 56 41 53.5Z" fill="#2a1a10"/>`;
+ if(x.includes('chain'))g+=`<path d="M37 73 Q50 86 63 73" stroke="#ffd27a" stroke-width="2.6" fill="none" stroke-dasharray="3 1.5"/>`;
+ if(x.includes('apron'))g+=`<path d="M36 100 L38 80 L62 80 L64 100Z" fill="#eef1ff"/><path d="M38 80 L42 71 M62 80 L58 71" stroke="#eef1ff" stroke-width="2"/>`;
+ if(a.st=='raka')g+=`<path d="M35 74 Q50 84 65 74" stroke="#1b1b1b" stroke-width="4.5" fill="none"/><ellipse cx="34" cy="74" rx="5" ry="6" fill="#1b1b1b"/><ellipse cx="66" cy="74" rx="5" ry="6" fill="#1b1b1b"/><circle cx="34" cy="74" r="2.5" fill="#ff7a45"/><circle cx="66" cy="74" r="2.5" fill="#ff7a45"/><path d="M46 80 v10 M54 80 v10" stroke="#eef1ff" stroke-width="1.5"/>`;
+ if(e=='sad')g+=`<path d="M68 34 q3 4 0 7 q-3 -3 0 -7z" fill="#8fd0ff"/>`;
+ return `<svg viewBox="0 0 100 100">${g}</svg>`}
 /* ---------- DIALOG ---------- */
 let queue=[],typing=null,full='',curChoice=null,dlgOn=false;
 function say(items){queue.push(...items);if(!dlgOn)nextLine()}
 function sayNow(items){queue.unshift(...items)}
 function nextLine(){const it=queue.shift();
- if(it===undefined){dlgOn=false;$('dlg').classList.remove('on');cur=null;if(TTS)TTS.cancel();if(vox)vox.pause();render();save();return}
+ if(it===undefined){dlgOn=false;$('dlg').classList.remove('on');$('card').classList.remove('on');cur=null;if(TTS)TTS.cancel();if(vox)vox.pause();render();save();return}
  if(typeof it=='function'){it();nextLine();return}
- dlgOn=true;$('dlg').classList.add('on');
+ dlgOn=true;
+ if(it.card){$('dlg').classList.remove('on');$('cardN').textContent=it.card[0];$('cardT').textContent=it.card[1];const c=$('card');c.classList.remove('on');void c.offsetWidth;c.classList.add('on');sfx('chapter');return}
+ $('card').classList.remove('on');$('dlg').classList.add('on');
  if(it.q){curChoice=it.q;$('nx').hidden=true;$('choices').hidden=false;
   $('choices').innerHTML=it.q.map((c,i)=>`<button data-i="${i}" ${c[2]&&S.cash<c[2]?'disabled':''}>${esc(c[0])}${c[2]&&S.cash<c[2]?' (saldo kurang)':''}</button>`).join('');return}
  $('choices').hidden=true;$('nx').hidden=false;
  const l=[it[0],it[1].replace(/\{d\}/g,S.day)];cur=l;spoken=false;
- $('ava').innerHTML=avatar(l[0]);$('who').textContent=l[0].toUpperCase();full=l[1];let i=0;$('txt').textContent='';clearInterval(typing);
+ $('ava').innerHTML=avatar(l[0],l[1]);$('who').textContent=l[0].toUpperCase();full=l[1];let i=0;$('txt').textContent='';clearInterval(typing);
  typing=setInterval(()=>{i+=2;$('txt').textContent=full.slice(0,i);if(i>=full.length){clearInterval(typing);typing=null}},30);speak()}
+$('card').onclick=()=>{sfx('click');nextLine()};
 $('box').onclick=()=>{if(curChoice)return;if(typing){clearInterval(typing);typing=null;$('txt').textContent=full}else nextLine()};
 $('choices').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;e.stopPropagation();const c=curChoice[+b.dataset.i];curChoice=null;$('choices').hidden=true;sfx('click');if(c[1])c[1]();nextLine()};
 document.addEventListener('keydown',e=>{if(dlgOn&&!curChoice&&(e.key==' '||e.key=='Enter')){e.preventDefault();$('box').click()}});
@@ -477,71 +536,101 @@ const pay=x=>{S.cash-=x;render()},gain=x=>{S.cash+=x;render()};
 
 /* ---------- STORY ---------- */
 const ST={
- intro:()=>[['Narator','Jakarta, jam dua pagi. Hujan deras. Atap kamar kos bocor di pojok.'],
-  ['Narator','Raka, 24 tahun. Kemarin sore dia di-PHK dari gudang tempatnya kerja tiga tahun.'],
-  ['Raka','Pesangon sepuluh juta. Kos nunggak, Ibu di kampung masih ngontrak... Terus aku harus gimana?'],
-  ['Narator','HP Raka bergetar. Pesan dari sahabatnya sejak SMP.'],
+ intro:()=>[{card:['BAB 1','Pesangon Terakhir']},
+  ['Narator','Gudang Cakung, jam lima sore. Langit mendung, forklift berhenti satu per satu.'],
+  ['Pak Bos','Raka, ke ruangan saya sebentar.'],
+  ['Pak Bos','Perusahaan lagi rugi besar. Maaf... kamu termasuk yang dirumahkan.'],
+  ['Raka','Tiga tahun, Pak. Saya nggak pernah telat sekali pun...'],
+  ['Pak Bos','Saya tahu. Ini pesangonmu: sepuluh juta. Cuma itu yang bisa saya kasih.'],
+  ['Narator','Malamnya. Kamar kos 3x3, atapnya bocor tepat di atas kasur.'],
+  ['Raka','Sewa nunggak, Ibu di kampung masih ngontrak... terus aku harus gimana?'],
+  ['Narator','HP bergetar. Pesan dari sahabatnya sejak SMP.'],
   ['Dimas','RAK! Bangun lu! Udah liat koin DOGI belom? Semalem naik 40 persen!'],
-  ['Raka','Dim, gue baru dipecat. Bukan waktunya bercanda.'],
-  ['Dimas','Justru itu! Coba RakaEx. Tapi inget ya: pasar bisa terbang ke bulan... atau nyungsep ke inti bumi.'],
-  {q:[['"Oke, ajarin gue pelan-pelan."',()=>{S.flags.careful=1;sayNow([['Dimas','Gampang. Beli pas murah, jual pas mahal. Jangan taruh semua telur di satu keranjang.'],['Dimas','Terus, Futures itu kayak cabe setan. Enak, tapi bisa bikin sakit perut. Mulai kecil aja.']])}],
+  ['Raka','Dim, gue baru di-PHK. Bukan waktunya bercanda.'],
+  ['Dimas','Justru itu! Coba RakaEx. Tapi inget: pasar bisa terbang ke bulan... atau nyungsep ke inti bumi.'],
+  {q:[['"Oke, ajarin gue pelan-pelan."',()=>{S.flags.careful=1;sayNow([['Dimas','Gampang. Beli pas murah, jual pas mahal. Jangan taruh semua telur di satu keranjang.'],['Dimas','Terus Futures itu kayak cabe setan. Enak, tapi bisa bikin sakit perut. Mulai kecil aja.']])}],
       ['"Langsung gas! All-in!"',()=>{S.flags.yolo=1;sayNow([['Dimas','Waduh... yaudah. Tapi kalo nangis jangan telpon gue jam 3 pagi ya.'],['Raka','Tenang, Dim. Kali ini hidupku harus berubah.']])}]]},
   ['Narator','Misi pertamamu ada di Beranda. Selesaikan misi untuk dapat bonus uang.'],
   ['Narator','Biaya hidup Rp35.000 per hari dan sewa kos Rp600.000 tiap 7 hari. Jangan sampai bangkrut.'],
-  ['Narator','Tujuan akhir: belikan rumah untuk Ibu. Selamat datang di RakaEx.']],
- n15:()=>[['Narator','Telepon dari kampung.'],['Ibu','Le, Ibu dengar kamu nggak kerja di gudang lagi? Kamu makan apa di sana?'],['Raka','Aku baik, Bu. Malah lagi ada rezeki.'],
-  {q:[['Kirim Rp2 juta ke Ibu',()=>{pay(2e6);S.karma+=2;sayNow([['Ibu','Ya Allah, Nak... Ibu doakan rezekimu lancar terus. Jangan lupa sholat.']])},2e6],
+  ['Narator','Tujuan akhir: belikan rumah untuk Ibu. Setiap pilihanmu akan mengubah akhir cerita.']],
+ n15:()=>[{card:['BAB 2','Telepon dari Kampung']},['Narator','Suara Ibu terdengar di antara bunyi ayam dan motor lewat.'],['Ibu','Le, Ibu dengar kamu nggak kerja di gudang lagi? Kamu makan apa di sana?'],['Raka','Aku baik, Bu. Malah lagi ada rezeki.'],
+  {q:[['Kirim Rp2 juta ke Ibu',()=>{pay(2e6);S.karma+=2;sayNow([['Ibu','Ya Allah, Nak... Ibu doakan rezekimu lancar terus. Jangan lupa sholat ya.']])},2e6],
       ['"Nanti ya, Bu. Uangnya lagi diputar."',()=>{S.karma-=1;sayNow([['Ibu','Yo wes, yang penting kamu sehat. Ibu masih bisa jualan gorengan kok.'],['Raka','...Kok rasanya nggak enak ya.']])}]]}],
- n35:()=>[['Narator','Sebuah pesan masuk dari nomor tak dikenal. Foto profilnya: pria berkacamata hitam di depan mobil sport.'],
-  ['Om Hendra','Halo bro Raka! Saya Om Hendra, mentor Sultan Academy. Saya lihat kamu berbakat.'],
-  ['Om Hendra','Gabung grup VIP cuma Rp5 juta. Sinyal PASTI cuan 1000 persen. Kesempatan terbatas, bro!'],
+ n35:()=>[{card:['BAB 3','Sultan Palsu']},['Narator','Pesan dari nomor tak dikenal. Foto profilnya: pria berkacamata hitam di depan mobil sport.'],
+  ['Om Hendra','Halo bro Raka! Saya Om Hendra, mentor Sultan Academy. Saya lihat kamu berbakat!'],
+  ['Om Hendra','Gabung grup VIP cuma Rp5 juta. Sinyal PASTI cuan 1000 persen. Slot tinggal dua, bro!'],
   {q:[['Bayar Rp5 juta, gabung grup VIP',()=>{pay(5e6);S.flags.scammed=1;sayNow([['Narator','Tiga hari kemudian, grup VIP dibubarkan. Nomor Om Hendra tidak aktif.'],['Raka','...Lima juta. Pelajaran paling mahal tahun ini.'],['Dimas','Rak... itu penipu, udah viral di Threads. Lain kali tanya gue dulu.']])},5e6],
-      ['"Nggak ada yang pasti di pasar, Om."',()=>{S.karma+=1;S.flags.antiscam=1;sayNow([['Om Hendra','Ah, mental miskin! Kamu nggak bakal jadi sultan!'],['Narator','Seminggu kemudian, Om Hendra masuk berita: penipuan investasi bodong.'],['Dimas','GILA lu Rak, insting lu tajam! Gue traktir nasi padang!']]);gain(1e6);toast('Dimas mentraktir & ngasih bonus Rp1 juta','gold')}]]}],
- n80:()=>[['Narator','Pagi hari. Raka nongkrong di kafe kecil dekat kos, cari wifi gratis.'],['Sinta','Mas yang tiap pagi pesan kopi paling murah sambil melototin grafik, ya?'],['Raka','Eh... ketahuan ya.'],
+      ['"Nggak ada yang pasti di pasar, Om."',()=>{S.karma+=1;S.flags.antiscam=1;sayNow([['Om Hendra','Ah, mental miskin! Kamu nggak bakal jadi sultan!'],['Narator','Seminggu kemudian, Om Hendra masuk berita: tersangka penipuan investasi bodong.'],['Dimas','GILA lu Rak, insting lu tajam! Nih gue transfer sejuta, anggap hadiah!']]);gain(1e6)}]]}],
+ n50:()=>[{card:['BAB 4','Si Paling Cuan']},['Narator','Raka sedang scroll Threads ketika sebuah siaran langsung muncul di beranda.'],
+  ['Kevin','Guys, guys! Cuan gue hari ini 300 juta, santai aja. Yang masih kerja kantoran, kasian deh!'],
+  ['Raka','...Kevin? Kevin yang dulu suka malak uang jajanku waktu SMA?'],
+  ['Kevin','Eh ada yang komen, Raka si anak gudang! Lu main kripto juga? Hahaha! Modal receh jangan mimpi, bro.'],
+  {q:[['Balas: "Lihat aja nanti, Vin."',()=>{S.flags.rival=1;sayNow([['Kevin','Ooh, berani! Oke, kita lihat siapa yang jadi sultan duluan.'],['Narator','Raka mendapat rival.']])}],
+      ['Abaikan dan tutup siarannya',()=>{S.flags.rival=1;S.karma+=1;sayNow([['Raka','Nggak penting. Fokusku cuma satu: rumah untuk Ibu.']])}]]}],
+ n80:()=>[{card:['BAB 5','Kopi Pagi']},['Narator','Pagi hari. Raka nongkrong di kafe kecil dekat kos, cari wifi gratis.'],['Sinta','Mas yang tiap pagi pesan kopi paling murah sambil melototin grafik, ya?'],['Raka','Eh... ketahuan ya.'],
   ['Sinta','Hehe. Aku Sinta. Grafiknya merah atau hijau hari ini?'],
   {q:[['Traktir Sinta kopi & ngobrol',()=>{pay(5e4);S.flags.sinta=1;S.karma+=1;sayNow([['Sinta','Makasih, Mas Raka. Jangan lupa istirahat ya. Grafik nggak bakal lari ke mana-mana.'],['Raka','(Kenapa jantungku lebih deg-degan dari pas likuidasi...)']])},5e4],
-      ['"Lagi fokus nih, maaf ya."',()=>{sayNow([['Sinta','Oke deh. Semangat cuannya, Mas!']])}]]}],
- n150:()=>[['Narator','Seseorang mengetuk pintu. Pak Bos, mantan atasan Raka di gudang.'],['Pak Bos','Raka... saya dengar kamu sukses sekarang. Saya minta maaf dulu memecatmu.'],
+      ['"Lagi fokus nih, maaf ya."',()=>sayNow([['Sinta','Oke deh. Semangat cuannya, Mas!']])]]}],
+ n150:()=>[{card:['BAB 6','Utang Budi']},['Narator','Seseorang mengetuk pintu. Pak Bos, mantan atasan Raka di gudang.'],['Pak Bos','Raka... saya dengar kamu sukses sekarang. Saya minta maaf dulu memecatmu.'],
   ['Pak Bos','Gudang hampir bangkrut. Kalau kamu mau investasi Rp20 juta, saya kembalikan dua kali lipat dalam lima hari.'],
   {q:[['Investasi Rp20 juta ke gudang',()=>{pay(2e7);S.sched.push({d:S.day+5,k:'bos'});sayNow([['Pak Bos','Terima kasih, Raka. Saya tidak akan mengecewakanmu.']])},2e7],
-      ['"Maaf Pak, saya fokus dulu."',()=>{sayNow([['Pak Bos','Saya mengerti. Semoga sukses terus, Nak.']])}]]}],
- n400:()=>[['Narator','Telepon dari kampung. Suara Ibu terdengar pelan.'],['Ibu','Nak, mata Ibu makin buram. Kata dokter harus operasi katarak, biayanya Rp30 juta. Nggak usah dipikir ya.'],
+      ['"Maaf Pak, saya fokus dulu."',()=>sayNow([['Pak Bos','Saya mengerti. Semoga sukses terus, Nak.']])]]}],
+ n250:()=>[{card:['BAB 7','Makan Malam']},['Narator','Sudah dua bulan Raka jadi pelanggan tetap kafe Sinta.'],['Sinta','Mas Raka, besok kafe tutup lebih awal. Aku... lagi nggak ada acara sih.'],['Raka','(Itu kode, kan? Itu pasti kode.)'],
+  {q:[['Ajak Sinta makan malam (Rp500 ribu)',()=>{pay(5e5);S.flags.date=1;S.karma+=1;sayNow([['Narator','Malam itu, di warung sate langganan dekat stasiun.'],['Sinta','Mimpiku sederhana, Mas. Punya kafe sendiri. Kecil aja, wangi kopi, ada rak bukunya.'],['Raka','Kenapa belum dimulai?'],['Sinta','Modalnya, Mas. Gaji barista cuma cukup buat bayar kos.'],['Raka','(Aku akan ingat ini.)']])},5e5],
+      ['"Wah, istirahat ya, Sin."',()=>sayNow([['Sinta','...Iya, Mas. Makasih.'],['Raka','(Kenapa dia kelihatan kecewa?)']])]]}],
+ n400:()=>[{card:['BAB 8','Mata Ibu']},['Narator','Telepon dari kampung. Suara Ibu terdengar pelan.'],['Ibu','Nak, mata Ibu makin buram. Kata dokter harus operasi katarak, biayanya Rp30 juta. Nggak usah dipikir ya.'],
   {q:[['Bayar semua biaya operasi Ibu',()=>{pay(3e7);S.karma+=3;S.sched.push({d:S.day+3,k:'ibuOk'});sayNow([['Raka','Bu, besok langsung operasi. Semua aku yang tanggung.'],['Ibu','Le... Ibu nggak tahu harus bilang apa.']])},3e7],
-      ['"Pakai BPJS dulu ya, Bu."',()=>{sayNow([['Narator','Antrean BPJS: empat bulan. Ibu bilang tidak apa-apa.'],['Raka','(Aku punya uang... tapi kenapa aku ragu?)']])}]]}],
- n700:()=>[['Narator','Tengah malam. Dimas datang dengan mata sembab.'],['Dimas','Rak... gue all-in LELE pakai leverage 50x. Kena likuidasi. Tabungan buat nikah habis.'],
+      ['"Pakai BPJS dulu ya, Bu."',()=>sayNow([['Narator','Antrean BPJS: empat bulan. Ibu bilang tidak apa-apa.'],['Raka','(Aku punya uang... tapi kenapa aku ragu?)']])]]}],
+ n700:()=>[{card:['BAB 9','Sahabat Jatuh']},['Narator','Tengah malam. Dimas datang dengan mata sembab.'],['Dimas','Rak... gue all-in LELE pakai leverage 50x. Kena likuidasi. Tabungan buat nikah habis.'],
   {q:[['Kasih Dimas modal Rp10 juta',()=>{pay(1e7);S.karma+=2;S.flags.helpDimas=1;sayNow([['Dimas','Lu... sahabat terbaik gue, Rak. Gue janji main pelan-pelan sekarang.']])},1e7],
-      ['Kasih nasihat saja',()=>{sayNow([['Raka','Dim, mulai lagi dari kecil. Kayak gue dulu. Dari nol.'],['Dimas','...Iya. Makasih udah dengerin, Rak.']])}]]}],
- n5m:()=>[['Narator','Berita RakaEx: seorang trader misterius berinisial "R" kini masuk daftar paus terbesar.'],['Dimas','RAK! Itu lu kan?! Lu jadi PAUS!'],['Raka','Ssst. Jangan bilang-bilang. Ibu taunya aku kerja kantoran.']],
- l5:()=>[['Raka','Sial... separuh pesangon hilang.'],['Dimas','Tarik napas, Rak. Jangan balas dendam ke pasar. Itu jebakan paling umum.'],['Narator','Tips: kurangi leverage, dan jangan beli koin yang sudah naik ribuan persen.']],
+      ['Kasih nasihat saja',()=>sayNow([['Raka','Dim, mulai lagi dari kecil. Kayak gue dulu. Dari nol.'],['Dimas','...Iya. Makasih udah dengerin, Rak.']])]]}],
+ n1500:()=>[{card:['BAB 10','Runtuhnya Si Paling Cuan']},['Narator','Berita pagi: influencer kripto Kevin diduga menjalankan skema pump and dump. Ribuan pengikutnya rugi.'],['Narator','Malamnya, panggilan masuk. Nomor Kevin.'],
+  ['Kevin','Rak... gue tahu gue brengsek dulu. Semua aset gue dibekukan. Gue butuh Rp50 juta buat pengacara.'],
+  {q:[['Bantu Rp50 juta, asal dia minta maaf ke pengikutnya',()=>{pay(5e7);S.karma+=2;S.flags.kevinOk=1;sayNow([['Kevin','...Deal. Besok gue live, minta maaf, dan bantu yang rugi sebisa gue.'],['Kevin','Makasih, Rak. Dari dulu lu lebih sultan dari gue.']])},5e7],
+      ['Tolak dengan sopan',()=>sayNow([['Raka','Maaf, Vin. Hadapi ini dengan jujur. Itu satu-satunya jalan.'],['Kevin','...Iya. Gue ngerti.']])],
+      ['Unggah story menyindir Kevin',()=>{S.karma-=2;sayNow([['Narator','Story Raka viral. Tapi entah kenapa, rasanya hampa.'],['Dimas','Rak, lu menang... tapi kok kayak bukan lu ya.']])}]]}],
+ n3m:()=>[{card:['BAB 11','Kafe Impian']},['Narator','Sinta mengirim foto: sebuah ruko kosong dengan tulisan DISEWAKAN.'],['Sinta','Mas, ini tempat impianku. Sayang, mimpi tetap mimpi, hehe.'],
+  {q:[['Modali kafe impian Sinta (Rp500 juta)',()=>{pay(5e8);S.karma+=2;S.flags.cafe=1;sayNow([['Sinta','Mas Raka... kamu serius?! Aku nggak tahu harus bilang apa!'],['Raka','Bilang aja nama kafenya apa.'],['Sinta','Kafe Dari Nol. Biar kita selalu ingat dari mana kita mulai.']])},5e8],
+      ['"Semangat, Sin. Nanti pasti bisa."',()=>sayNow([['Sinta','Iya, Mas. Makasih udah dengerin.']])]]}],
+ n5m:()=>[{card:['BAB 12','Paus Misterius']},['Narator','Berita RakaEx: seorang trader misterius berinisial "R" kini masuk daftar paus terbesar.'],['Dimas','RAK! Itu lu kan?! Lu jadi PAUS!'],['Raka','Ssst. Jangan bilang-bilang. Ibu taunya aku kerja kantoran.'],
+  ...(S.flags.kevinOk?[['Kevin','Bro, gue nonton berita. Gue bangga pernah jadi rival lu. Sekarang gue kerja jujur, jualan kopi bareng adik gue.']]:[])],
+ l5:()=>[['Raka','Sial... separuh pesangon hilang.'],['Dimas','Tarik napas, Rak. Jangan balas dendam ke pasar. Itu jebakan paling umum.'],['Narator','Tips: kurangi leverage, dan hati-hati dengan koin yang sudah naik ribuan persen.']],
  l2:()=>[['Narator','Sebuah pesan masuk: "BUTUH DANA CEPAT? CAIR 5 MENIT TANPA JAMINAN."'],['Bang Kumis','Bro Raka. Saya bisa pinjamin Rp5 juta. Balikin Rp7,5 juta lima hari lagi. Gampang kan?'],
   {q:[['Ambil pinjaman Rp5 juta (bayar Rp7,5 juta)',()=>{gain(5e6);S.debt=7.5e6;S.debtDay=S.day+5;sayNow([['Bang Kumis','Mantap. Ingat, lima hari. Saya tahu alamat kosmu.'],['Raka','(Kenapa kalimat terakhir itu serem banget...)']])}],
       ['Tolak dan bertahan',()=>{S.karma+=1;sayNow([['Raka','Nggak. Utang pinjol cuma bikin lubang makin dalam.']])}]]}],
- over:()=>[['Narator','Saldo habis. Layar HP padam, dan kamar kos terasa lebih sunyi dari biasanya.'],['Raka','Pasar nggak jahat. Aku yang terlalu terburu-buru.'],['Narator','TAMAT, akhir buruk. Coba lagi dari nol dengan strategi baru.']],
- end:()=>{const best=S.karma>=5;return[['Narator','Hari ke-{d}. Sebuah rumah putih dengan pohon mangga di halaman.'],['Ibu','Ini... rumah kita, Le? Ya Allah...'],['Raka','Rumah Ibu. Dari nol, Bu. Dari kamar kos bocor itu.'],
-  ...(S.flags.helpDimas||S.flags.antiscam?[['Dimas','Gila lu, Rak. Lu bener-bener berhasil. Gue bangga jadi sahabat lu.']]:[]),
-  ...(S.flags.sinta?[['Sinta','Mas Raka... selamat ya. Kopinya hari ini aku yang traktir.']]:[]),
-  ['Narator',best?'TAMAT: AKHIR TERBAIK. Kekayaan dan kebaikan berjalan bersama.':'TAMAT: AKHIR BAHAGIA. Masih ada pilihan baik yang terlewat. Coba main lagi untuk akhir terbaik.'],
+ over:()=>[{card:['TAMAT','Layar yang Padam']},['Narator','Saldo habis. Layar HP padam, dan kamar kos terasa lebih sunyi dari biasanya.'],['Raka','Pasar nggak jahat. Aku yang terlalu terburu-buru...'],['Narator','Akhir buruk. Coba lagi dari nol dengan strategi baru.']],
+ end:()=>{const best=S.karma>=6;return[{card:['BAB TERAKHIR','Rumah untuk Ibu']},['Narator','Hari ke-{d}. Sebuah rumah putih dengan pohon mangga di halaman.'],['Ibu','Ini... rumah kita, Le? Ya Allah...'],['Raka','Rumah Ibu. Dari nol, Bu. Dari kamar kos bocor itu.'],
+  ...(S.flags.helpDimas||S.flags.antiscam?[['Dimas','Gila lu, Rak. Lu bener-bener berhasil! Gue bangga jadi sahabat lu.']]:[]),
+  ...(S.flags.cafe?[['Sinta','Mas Raka! Kafe Dari Nol hari ini ramai banget. Kopi pertama buat Ibu, gratis selamanya!']]:S.flags.sinta?[['Sinta','Mas Raka... selamat ya. Kopinya hari ini aku yang traktir.']]:[]),
+  ...(S.flags.kevinOk?[['Kevin','Selamat, Rak. Lu ngajarin gue arti sultan yang sebenarnya.']]:[]),
+  ['Narator',best?'AKHIR TERBAIK: kekayaan dan kebaikan berjalan bersama.':'AKHIR BAHAGIA. Masih ada pilihan baik yang terlewat. Main lagi untuk membuka akhir terbaik.'],
   ['Narator','Kamu boleh terus bermain untuk mengejar gelar Sultan.']]},
- sultan:()=>[['Narator','Lima puluh miliar rupiah. Dari pesangon sepuluh juta.'],['Raka','Dulu aku pikir uang bisa menyelesaikan semuanya. Ternyata yang paling mahal itu orang-orang yang menemani dari nol.'],['Narator','AKHIR RAHASIA: SULTAN DARI NOL. Terima kasih sudah bermain!']]};
-const GOALS=[['n15',1.5e7],['n35',3.5e7],['n80',8e7],['n150',1.5e8],['n400',4e8],['n700',7e8],['n5m',5e9]];
+ sultan:()=>[{card:['EPILOG','Sultan dari Nol']},['Narator','Lima puluh miliar rupiah. Dari pesangon sepuluh juta.'],['Raka','Dulu aku pikir uang bisa menyelesaikan semuanya. Ternyata yang paling mahal itu orang-orang yang menemani dari nol.'],['Narator','AKHIR RAHASIA: SULTAN DARI NOL. Terima kasih sudah bermain!']]};
+const GOALS=[['n15',1.5e7],['n35',3.5e7],['n50',5e7],['n80',8e7],['n150',1.5e8],['n250',2.5e8,()=>S.flags.sinta],['n400',4e8],['n700',7e8],['n1500',1.5e9,()=>S.flags.rival],['n3m',3e9,()=>S.flags.date],['n5m',5e9]];
 const SCH={
- bos:()=>Math.random()<.7?[['Pak Bos','Raka! Gudang selamat berkat kamu. Ini Rp45 juta, sesuai janji, plus bonus.'],()=>{gain(4.5e7);S.karma+=1;confetti()}]:[['Pak Bos','Raka... maaf. Gudang tetap tutup. Saya cuma bisa kembalikan Rp10 juta.'],()=>gain(1e7),['Raka','Nggak apa-apa, Pak. Yang penting Bapak sudah berusaha.']],
+ bos:()=>Math.random()<.7?[['Pak Bos','Raka! Gudang selamat berkat kamu. Ini Rp45 juta, sesuai janji, plus bonus!'],()=>{gain(4.5e7);S.karma+=1;confetti()}]:[['Pak Bos','Raka... maaf. Gudang tetap tutup. Saya cuma bisa kembalikan Rp10 juta.'],()=>gain(1e7),['Raka','Nggak apa-apa, Pak. Yang penting Bapak sudah berusaha.']],
  ibuOk:()=>[['Ibu','Le! Ibu bisa lihat jelas lagi! Ibu bisa lihat fotomu waktu wisuda SD!'],['Raka','Alhamdulillah, Bu...'],()=>confetti()],
- dimasPay:()=>Math.random()<.6?[['Dimas','Rak, nih gue balikin sejuta, plus lima ratus buat bunga persahabatan.'],()=>gain(1.5e6)]:[['Narator','Dimas belum bisa mengembalikan pinjaman. Dia mengirim stiker kucing menangis.']]};
+ dimasPay:()=>Math.random()<.6?[['Dimas','Rak, nih gue balikin sejuta, plus lima ratus buat bunga persahabatan!'],()=>gain(1.5e6)]:[['Narator','Dimas belum bisa mengembalikan pinjaman. Dia mengirim stiker kucing menangis.']]};
 const LIFE=[
  {id:'hp',ok:()=>!S.flags.cracked&&!S.owned.hp,run:()=>[['Narator','Brak! HP Raka jatuh dari kasur. Layarnya retak.'],
-  {q:[['Servis Rp500 ribu',()=>{pay(5e5)},5e5],['Biarin aja, masih bisa dipakai',()=>{S.flags.cracked=1;sayNow([['Raka','Grafiknya jadi kayak ada petir. Ya sudahlah.']])}]]}]},
+  {q:[['Servis Rp500 ribu',()=>pay(5e5),5e5],['Biarin aja, masih bisa dipakai',()=>{S.flags.cracked=1;sayNow([['Raka','Grafiknya jadi kayak ada petir. Ya sudahlah.']])}]]}]},
  {id:'pinjam',ok:()=>S.day>3,run:()=>[['Dimas','Rak, pinjem sejuta dong. Buat bayar kos, minggu depan gue balikin.'],
   {q:[['Pinjamkan Rp1 juta',()=>{pay(1e6);S.karma+=1;S.sched.push({d:S.day+3,k:'dimasPay'})},1e6],['"Sori Dim, lagi seret."',()=>sayNow([['Dimas','Santai, Rak. Gue cari jalan lain.']])]]}]},
- {id:'undian',ok:()=>true,run:()=>[['Narator','Raka menemukan tutup botol berhadiah di bawah kasur. Menang Rp250.000!'],()=>{gain(2.5e5);toast('+Rp250.000 dari undian','gold')}]},
- {id:'kucing',ok:()=>!S.flags.cat&&!S.flags.noCat,run:()=>[['Narator','Seekor kucing oranye masuk lewat jendela dan duduk di sebelah laptop.'],
-  {q:[['Pelihara (makanan Rp100 ribu/minggu)',()=>{S.flags.cat=1;sayNow([['Raka','Namamu... Cuan. Semoga bawa hoki.']])}],['Kasih makan, lalu lepaskan',()=>{S.flags.noCat=1;pay(2e4)}]]}]},
- {id:'ojek',ok:()=>S.owned.motor,run:()=>[['Dimas','Rak, ngojek bareng yuk seharian. Lumayan buat jajan.'],()=>{gain(3e5);toast('+Rp300.000 dari ngojek','gold')}]},
+ {id:'undian',ok:()=>true,run:()=>[['Narator','Raka menemukan tutup botol berhadiah di bawah kasur. Menang Rp250.000!'],()=>gain(2.5e5)]},
+ {id:'kucing',ok:()=>!S.flags.cat&&!S.flags.noCat,run:()=>[['Narator','Seekor kucing oranye masuk lewat jendela dan duduk di sebelah HP Raka.'],
+  {q:[['Pelihara (makanan Rp100 ribu/minggu)',()=>{S.flags.cat=1;sayNow([['Raka','Namamu... Cuan. Semoga bawa hoki!']])}],['Kasih makan, lalu lepaskan',()=>{S.flags.noCat=1;pay(2e4)}]]}]},
+ {id:'ojek',ok:()=>S.owned.motor,run:()=>[['Dimas','Rak, ngojek bareng yuk seharian. Lumayan buat jajan!'],()=>gain(3e5)]},
  {id:'sinta',ok:()=>S.flags.sinta,run:()=>[['Sinta','Mas Raka, jangan lupa makan ya. Hari ini menu kafe ada nasi goreng spesial.'],['Raka','(Senyum-senyum sendiri.)']]},
+ {id:'ibuFoto',ok:()=>true,run:()=>[['Ibu','Le, Ibu masak rendang hari ini. Ibu fotoin ya, biar kamu kangen pulang.'],['Raka','(Lapar mendadak.)']]},
+ {id:'bola',ok:()=>true,run:()=>[['Dimas','Rak, nobar bola yuk! Yang kalah tebakan traktir gorengan.'],
+  {q:[['Ikut nobar (Rp50 ribu)',()=>{pay(5e4);sayNow([['Narator','Timnas menang 2-1. Raka lupa grafik selama dua jam, dan itu terasa menyenangkan.']])},5e4],['"Gue mantau chart, Dim."',()=>sayNow([['Dimas','Dasar budak grafik!']])]]}]},
+ {id:'kevin',ok:()=>S.flags.rival&&!S.flags.n1500,run:()=>[['Kevin','Lambo baru, guys! Yang masih naik angkot, semangat ya, hahaha!'],['Raka','(Tarik napas. Fokus. Jangan terpancing.)']]},
+ {id:'bocor',ok:()=>!S.owned.apart,run:()=>[['Narator','Hujan deras. Atap kos bocor lagi, tepat di atas kasur.'],
+  {q:[['Beli terpal & ember (Rp75 ribu)',()=>pay(75e3),75e3],['Tidur di lantai malam ini',()=>sayNow([['Raka','Suatu hari, aku punya atap yang nggak bocor.']])]]}]},
  {id:'listrik',ok:()=>!S.owned.apart,run:()=>[['Narator','Token listrik kos habis tengah malam. Raka beli token Rp100.000.'],()=>pay(1e5)]}];
 function story(){if(dlgOn||!S.flags.intro)return;const n=net();
  if(n>=5e10&&!S.flags.sultan&&S.owned.rumah){S.flags.sultan=1;say(ST.sultan());return}
- for(const[g,v]of GOALS)if(n>=v&&!S.flags[g]){S.flags[g]=1;say(ST[g]());return}
+ for(const[g,v,c]of GOALS)if(n>=v&&!S.flags[g]){S.flags[g]=1;if(c&&!c())continue;say(ST[g]());return}
  if(n<5e6&&!S.flags.l5){S.flags.l5=1;say(ST.l5());return}
  if(n<2e6&&!S.flags.l2&&!S.debt){S.flags.l2=1;say(ST.l2());return}
  if(n<20000&&!S.pos.length&&!S.flags.dead){S.flags.dead=1;say([...ST.over(),()=>{try{localStorage.removeItem(KEY)}catch(e){}showTitle()}])}}
@@ -684,49 +773,102 @@ $('shop').onclick=e=>{const id=e.target.dataset.buy;if(!id)return;const it=ITEMS
  S.cash-=it.price;S.owned[id]=1;sfx('cash');confetti();if(id=='hp')S.flags.cracked=0;mission({k:'own',id});
  if(id=='rumah')say(ST.end());else say([['Raka',it.line]]);render();save()};
 
-/* ---------- ROOM SCENE ---------- */
+/* ---------- ROOM SCENE (ilustrasi vektor modern) ---------- */
 let roomKey='';
 function drawRoom(){const lv=S.owned.rumah?2:S.owned.apart?1:0,h=hour(),n=net(),ch=n/S.dayNet-1,mood=ch>.04?'happy':ch<-.04?'sad':'ok';
- const key=[lv,h,mood,S.owned.laptop,S.flags.cat,S.owned.motor,S.owned.mobil,S.owned.jet].join();
+ const night=h<5||h>=19,dusk=h>=17&&h<19,dawn=h>=5&&h<7,rain=lv<2&&(night&&S.day%3==0||mood=='sad');
+ const key=[lv,h,mood,rain,S.owned.laptop,S.flags.cat,S.owned.motor,S.owned.kursus,S.owned.mobil,S.owned.jet].join();
  $('moodTag').textContent=mood=='happy'?'Raka: senang':mood=='sad'?'Raka: galau':'Raka: fokus';$('moodTag').className=mood=='happy'?'up':mood=='sad'?'dn':'';
- if(key===roomKey)return;roomKey=key;
- $('roomLbl').textContent=['KAMAR KOS 3x3','APARTEMEN LT.17','RUMAH IBU'][lv];
- const R=(x,y,w,hh,c,cl='')=>`<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="${c}"${cl?` class="${cl}"`:''}/>`;
- const night=h<5||h>=19,dusk=h>=17&&h<19,dawn=h>=5&&h<7;const sky=night?['#0b1126','#1d2750']:dusk?['#ff8a5c','#6b3a7a']:dawn?['#ffb38a','#6ec6ff']:['#6ec6ff','#bfe7ff'];
- let g='';const wall=['#33395f','#283a63','#5b4a72'][lv],floor=['#2a2440','#3a2f2a','#6b4a2b'][lv];
- g+=R(0,0,160,72,wall)+R(0,72,160,18,floor)+R(0,71,160,1,'#00000055');
- if(lv==0)g+=R(18,8,6,4,'#2b305299')+R(140,30,8,10,'#2b305299');
- const wx=lv==1?70:96,wy=lv==1?6:12,ww=lv==1?82:42,wh=lv==1?50:32;
- g+=`<defs><linearGradient id="sk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs>`;
- g+=R(wx-2,wy-2,ww+4,wh+4,'#1a1f3d')+`<rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" fill="url(#sk)"/>`;
- if(night)for(let i=0;i<10;i++)g+=R(wx+(i*13)%ww,wy+(i*7)%(wh/2),1,1,'#fff',i%3?'tw':'');
- g+=night?R(wx+ww-12,wy+4,6,6,'#eef1ff'):R(wx+ww-14,wy+5,7,7,dusk||dawn?'#ffd27a':'#fff3b0');
- for(let i=0;i<9;i++){const bw=6+(i*5)%7,bh=(lv==1?14:6)+(i*11)%(lv==1?24:12),bx=wx+i*(ww/9);g+=R(bx,wy+wh-bh,bw,bh,night?'#151d3d':'#4a5a8a');if(night)g+=R(bx+2,wy+wh-bh+3,1,1,'#ffd27a')+R(bx+3,wy+wh-bh+7,1,1,'#ffd27a')}
- g+=R(wx+ww/2-1,wy,2,wh,'#1a1f3d')+R(wx,wy+wh/2-1,ww,2,'#1a1f3d');
- if(lv==2)g+=R(wx-8,wy+wh+2,6,10,'#2f8f6a')+R(wx-6,wy+wh+12,2,6,'#6b4a2b');
- g+=R(26,4,1,10,'#111')+R(24,14,5,4,night?'#ffd27a':'#c9c9c9');if(night)g+=`<circle cx="26" cy="20" r="14" fill="#ffd27a" opacity=".08"/>`;
- g+=R(6,20,16,20,'#eef1ff')+R(7,21,14,18,'#151d3d')+`<path d="M8 36l4-5 3 3 5-8" stroke="#2fd67e" fill="none" stroke-width="1"/>`;
- if(S.owned.jet)g+=R(6,44,14,8,'#eef1ff')+R(7,47,12,2,'#ff7a45');
- if(lv==0)g+=R(118,60,40,10,'#7a5a9a')+R(118,58,12,4,'#eef1ff')+R(118,70,2,4,'#3a2f2a')+R(156,70,2,4,'#3a2f2a');
- if(lv==1)g+=R(118,58,40,12,'#3a4a7a')+R(118,54,40,6,'#4a5a9a');
- g+=R(16,52,56,3,'#8a5a3a')+R(18,55,2,17,'#6b4a2b')+R(68,55,2,17,'#6b4a2b');
- if(S.owned.laptop){g+=R(32,40,20,12,'#c9c9c9')+R(33,41,18,10,'#0b1126')+R(28,51,28,2,'#9a9a9a');
-  g+=mood=='sad'?`<path d="M35 43l4 3 4-1 6 5" stroke="#ff4d6a" fill="none" stroke-width="1"/>`:`<path d="M35 49l4-3 4 1 6-5" stroke="#2fd67e" fill="none" stroke-width="1"/>`}
- else g+=R(42,47,6,5,'#111')+R(43,48,4,3,mood=='sad'?'#ff4d6a':'#2fd67e');
- g+=R(54,48,4,4,'#eef1ff')+R(58,49,1,2,'#eef1ff');
- g+=R(74,56,12,3,'#444a6a')+R(84,42,3,17,'#444a6a')+R(78,59,2,13,'#333');
- g+=R(72,48,10,10,'#ff7a45')+R(74,58,10,4,'#1d2750')+R(72,62,4,10,'#1d2750')+R(70,70,6,2,'#111');
- g+=`<g class="arm">${R(62,50,11,3,'#ff7a45')+R(60,50,3,3,'#c98b5e')}</g>`;
- g+=R(71,37,10,11,'#c98b5e')+R(70,35,12,4,'#1b1b1b')+R(80,37,2,6,'#1b1b1b')+R(70,39,1,3,'#1b1b1b');
- g+=`<g class="blink">${R(72,41,2,2,'#111')}</g>`+R(71,45,3,1,mood=='sad'?'#7a3b2a':'#a8553a');
- if(mood=='happy')g+=R(64,32,2,2,'#ffd27a','spark')+R(84,30,2,2,'#ffd27a','spark')+R(68,26,1,1,'#fff','spark');
- if(mood=='sad')g+=R(68,24,16,5,'#6b7280')+R(70,22,10,3,'#6b7280')+R(71,30,1,2,'#8fa3ff','drop')+R(76,30,1,2,'#8fa3ff','drop')+R(81,30,1,2,'#8fa3ff','drop');
- if(S.flags.cat)g+=`<g>${R(100,66,10,6,'#ff9a4d')+R(108,62,5,5,'#ff9a4d')+R(108,61,1,2,'#ff9a4d')+R(112,61,1,2,'#ff9a4d')+R(109,64,1,1,'#111')+R(111,64,1,1,'#111')}<g class="tail">${R(98,62,2,6,'#ff9a4d')}</g></g>`;
- if(S.owned.motor&&lv<2)g+=R(140,62,7,6,'#ff7a45')+R(141,63,5,2,'#0b1126');
- if(lv==2)g+=`<g>${R(124,44,10,12,'#d9a27a')+R(123,42,12,14,'#2f8f6a')+R(125,45,8,8,'#d9a27a')+R(127,48,1,1,'#111')+R(130,48,1,1,'#111')+R(123,56,12,16,'#2f8f6a')}</g>`;
- if(S.owned.mobil)g+=R(140,8,14,8,'#eef1ff')+R(141,11,12,3,'#ff7a45');
- $('roomSvg').innerHTML=g}
-
+ if(key===roomKey)return;roomKey=key;$('roomLbl').textContent=['KAMAR KOS 3x3','APARTEMEN LT.17','RUMAH IBU'][lv];
+ const sky=night?['#070b24','#2a2f6e']:dusk?['#ff8a5c','#7a3d8a']:dawn?['#ffc29a','#7cc8ff']:['#4fb0ff','#cdeeff'];
+ const WALL=[['#3a4170','#272d55'],['#1f2b52','#141b38'],['#8a6a86','#5f4766']][lv],FLOOR=[['#5a4660','#3d2f45'],['#2c3247','#1d2232'],['#9a6a44','#704c30']][lv];
+ const acc=mood=='happy'?'#2fd67e':mood=='sad'?'#ff4d6a':'#ff7a45',dark=night?.4:dusk||dawn?.18:0;
+ const skin='#c98b5e',pants='#2b3560';
+ let d=`<defs>
+ <linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${WALL[0]}"/><stop offset="1" stop-color="${WALL[1]}"/></linearGradient>
+ <linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${FLOOR[0]}"/><stop offset="1" stop-color="${FLOOR[1]}"/></linearGradient>
+ <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient>
+ <linearGradient id="hood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9466"/><stop offset="1" stop-color="#d9531f"/></linearGradient>
+ <linearGradient id="bl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5b7bdc"/><stop offset="1" stop-color="#3d58b0"/></linearGradient>
+ <radialGradient id="mg"><stop offset="0" stop-color="${acc}" stop-opacity=".6"/><stop offset="1" stop-color="${acc}" stop-opacity="0"/></radialGradient>
+ <radialGradient id="lgl"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
+ <radialGradient id="sun"><stop offset="0" stop-color="#fff6c8"/><stop offset=".5" stop-color="#ffe08a" stop-opacity=".6"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>
+ <radialGradient id="vg" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+ <filter id="gl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.5"/></filter>
+ <clipPath id="wc"><rect x="${lv==1?150:196}" y="${lv==1?12:24}" width="${lv==1?162:92}" height="${lv==1?104:66}" rx="3"/></clipPath></defs>`;
+ d+=`<rect width="320" height="134" fill="url(#wg)"/><rect y="134" width="320" height="46" fill="url(#fg)"/><rect y="131" width="320" height="3" fill="#0004"/>`;
+ for(let x=20;x<360;x+=44)d+=`<path d="M${x} 134 L${x-26} 180" stroke="#0002" stroke-width="1.2"/>`;d+=`<path d="M0 156 H320" stroke="#0001"/>`;
+ /* jendela */
+ const wx=lv==1?150:196,wy=lv==1?12:24,ww=lv==1?162:92,wh=lv==1?104:66;
+ d+=`<rect x="${wx-5}" y="${wy-5}" width="${ww+10}" height="${wh+10}" rx="5" fill="#10152c"/><rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" rx="3" fill="url(#sk)"/><g clip-path="url(#wc)">`;
+ if(night)for(let i=0;i<18;i++)d+=`<circle cx="${wx+(i*29)%ww}" cy="${wy+(i*13)%(wh*.55)}" r="${i%4?.6:1}" fill="#fff" class="${i%3?'tw':''}" style="animation-delay:${(i%5)*.3}s"/>`;
+ d+=night?`<circle cx="${wx+ww-20}" cy="${wy+16}" r="16" fill="url(#sun)" opacity=".5"/><circle cx="${wx+ww-20}" cy="${wy+16}" r="7" fill="#eef1ff"/><circle cx="${wx+ww-17}" cy="${wy+14}" r="6" fill="${sky[0]}" opacity=".5"/>`:`<circle cx="${wx+ww-22}" cy="${wy+18}" r="22" fill="url(#sun)"/>`;
+ if(lv==2){d+=`<rect x="${wx}" y="${wy+wh-14}" width="${ww}" height="14" fill="${night?'#1d3a2a':'#4caf6a'}"/><circle cx="${wx+28}" cy="${wy+30}" r="18" fill="${night?'#1f4a33':'#3f9a5a'}"/><circle cx="${wx+44}" cy="${wy+24}" r="14" fill="${night?'#245a3c':'#4fb86a'}"/><rect x="${wx+32}" y="${wy+40}" width="5" height="18" fill="#6b4a2b"/><circle cx="${wx+24}" cy="${wy+34}" r="2" fill="#ffb347"/><circle cx="${wx+46}" cy="${wy+28}" r="2" fill="#ffb347"/>`;
+  for(let x=wx;x<wx+ww;x+=8)d+=`<rect x="${x}" y="${wy+wh-20}" width="3" height="12" fill="#eef1ff" opacity=".8"/>`}
+ else for(let i=0;i<(lv==1?16:9);i++){const bw=lv==1?9+(i*7)%10:7+(i*5)%7,bh=(lv==1?22:10)+(i*17)%(lv==1?60:30),bx=wx+i*(ww/(lv==1?16:9));
+  d+=`<rect x="${bx}" y="${wy+wh-bh}" width="${bw}" height="${bh}" fill="${night?'#161d44':'#5b6fa8'}" opacity="${night?1:.8}"/>`;
+  for(let yy=wy+wh-bh+4;yy<wy+wh-2;yy+=6)for(let xx=bx+2;xx<bx+bw-2;xx+=4)if((xx*7+yy*3+i)%5<2)d+=`<rect x="${xx}" y="${yy}" width="2" height="2.5" fill="${night?'#ffd27a':'#cfe3ff'}" opacity="${night?.9:.5}"/>`}
+ if(rain)for(let i=0;i<22;i++){const x=wx+(i*37)%ww;d+=`<path d="M${x} ${wy-20+(i*11)%40} l-2 7" stroke="#bcd3ff" stroke-width=".8" opacity=".6" class="rain" style="animation-delay:${(i%7)*.09}s"/>`}
+ d+=`</g><path d="M${wx+ww/2} ${wy} V${wy+wh} M${wx} ${wy+wh/2} H${wx+ww}" stroke="#10152c" stroke-width="2.5"/><rect x="${wx-8}" y="${wy+wh+4}" width="${ww+16}" height="4" rx="1.5" fill="#d8dbe8" opacity=".85"/>`;
+ if(lv==0)d+=`<path d="M${wx-14} ${wy-8} Q${wx-4} ${wy+30} ${wx-12} ${wy+wh+4} L${wx-2} ${wy+wh+4} Q${wx+6} ${wy+30} ${wx-2} ${wy-8}Z" fill="#3f8f8a" opacity=".9"/><path d="M${wx+ww+14} ${wy-8} Q${wx+ww+4} ${wy+30} ${wx+ww+12} ${wy+wh+4} L${wx+ww+2} ${wy+wh+4} Q${wx+ww-6} ${wy+30} ${wx+ww+2} ${wy-8}Z" fill="#3f8f8a" opacity=".9"/>`;
+ /* dekorasi dinding */
+ if(lv==0){let p='M6 14 Q96 30 186 14';d+=`<path d="${p}" stroke="#1b1b1b" fill="none" stroke-width=".8"/>`;
+  for(let i=0;i<15;i++){const x=12+i*12.2,y=14+Math.sin(i/14*Math.PI)*15.5*0.52+2.4,c=['#ffd27a','#ff7a45','#2fd67e','#8fa3ff'][i%4];d+=`<circle cx="${x}" cy="${y}" r="4" fill="${c}" opacity=".35" filter="url(#gl)" class="tw" style="animation-delay:${(i%4)*.4}s"/><circle cx="${x}" cy="${y}" r="1.6" fill="${c}"/>`}
+  d+=`<rect x="26" y="36" width="34" height="46" rx="2" fill="#151d3d"/><rect x="28" y="38" width="30" height="42" fill="#1d2750"/><path d="M43 46 l5 12 h-10z" fill="#eef1ff"/><rect x="40" y="58" width="6" height="6" fill="#ff7a45"/><path d="M39 64 l4 6 l4-6" fill="#ffd27a"/><text x="43" y="77" font-size="4.2" font-family="Rubik,sans-serif" font-weight="700" fill="#ffd27a" text-anchor="middle">TO THE MOON</text>`;
+  d+=`<rect x="74" y="54" width="54" height="3" rx="1" fill="#8a5a3a"/>${[0,5,9,14,18].map((x,i)=>`<rect x="${78+x}" y="${42+(i%2)*2}" width="4" height="${12-(i%2)*2}" fill="${['#ff7a45','#8fa3ff','#2fd67e','#ffd27a','#eef1ff'][i]}"/>`).join('')}<path d="M112 54 l2-7 h8 l2 7z" fill="#d97a4a"/><ellipse cx="114" cy="44" rx="4" ry="2" fill="#3f9a5a" transform="rotate(-30 114 44)"/><ellipse cx="121" cy="43" rx="4" ry="2" fill="#4fb86a" transform="rotate(25 121 43)"/><ellipse cx="118" cy="40" rx="2" ry="4" fill="#3f9a5a"/>`}
+ if(lv==1){d+=`<rect x="0" y="0" width="320" height="3" fill="${acc}"/><rect x="0" y="0" width="320" height="9" fill="${acc}" opacity=".35" filter="url(#gl)"/>`;
+  d+=`<text x="76" y="44" font-size="15" font-family="Rubik,sans-serif" font-weight="700" fill="${acc}" text-anchor="middle" filter="url(#gl)" opacity=".9">DARI NOL</text><text x="76" y="44" font-size="15" font-family="Rubik,sans-serif" font-weight="700" fill="none" stroke="#fff" stroke-width=".6" text-anchor="middle">DARI NOL</text>`;
+  d+=``}
+ if(lv==2){d+=`<rect x="24" y="34" width="30" height="24" rx="2" fill="#f3e3c3"/><rect x="27" y="37" width="24" height="18" fill="#7cc8ff"/><circle cx="34" cy="46" r="4" fill="#d9a27a"/><circle cx="44" cy="46" r="4" fill="#c98b5e"/><rect x="31" y="49" width="6" height="6" fill="#2f8f6a"/><rect x="41" y="49" width="6" height="6" fill="#ff7a45"/>`;
+  d+=`<rect x="64" y="40" width="22" height="28" rx="2" fill="#eef1ff"/><rect x="64" y="40" width="22" height="7" rx="2" fill="#ff4d6a"/><text x="75" y="61" font-size="11" font-family="Rubik,sans-serif" font-weight="700" fill="#151d3d" text-anchor="middle">${S.day}</text>`}
+ if(S.owned.kursus)d+=`<rect x="134" y="${lv==1?60:34}" width="16" height="12" rx="1" fill="#f3e3c3" stroke="#b8862b"/><circle cx="142" cy="${lv==1?68:42}" r="2" fill="#ff4d6a"/>`;
+ /* karpet, meja, lampu */
+ d+=`<ellipse cx="150" cy="162" rx="78" ry="11" fill="${lv==2?'#a8553a':'#3b4278'}" opacity=".75"/><ellipse cx="150" cy="162" rx="66" ry="8" fill="none" stroke="#fff2" stroke-dasharray="3 3"/>`;
+ const desk=['#a8754c','#e6e8f2','#7a4f30'][lv],leg=['#7a5236','#22263a','#5a3a22'][lv];
+ d+=`<rect x="18" y="106" width="134" height="5" rx="1.5" fill="${desk}"/><rect x="18" y="110" width="134" height="2" fill="#0003"/><rect x="24" y="111" width="4" height="40" fill="${leg}"/><rect x="142" y="111" width="4" height="40" fill="${leg}"/>`;
+ d+=`<rect x="24" y="102" width="12" height="4" rx="1.5" fill="#2a2f45"/><path d="M30 102 L27 90 L40 85" stroke="#2a2f45" stroke-width="2" fill="none"/><path d="M38 82 l11 3 l-2 6 l-11-3z" fill="#2a2f45"/>`;
+ if(night)d+=`<ellipse cx="46" cy="100" rx="30" ry="18" fill="url(#lgl)" style="mix-blend-mode:screen"/><circle cx="44" cy="90" r="2" fill="#fff3c4"/>`;
+ if(S.owned.laptop){d+=`<rect x="72" y="100" width="10" height="6" fill="#2a2f45"/><rect x="62" y="98" width="30" height="3" rx="1" fill="#2a2f45"/><rect x="48" y="62" width="60" height="38" rx="3" fill="#0f1430"/><rect x="51" y="65" width="54" height="32" rx="1.5" fill="#0b1126"/>`;
+  for(let i=0;i<9;i++){const up=mood=='sad'?i%3==0:i%3!=0,x=55+i*5.6,y0=mood=='sad'?70+i*2:90-i*2.4;d+=`<rect x="${x}" y="${y0-(up?4:0)}" width="3" height="${up?6:4}" fill="${up?'#2fd67e':'#ff4d6a'}"/><path d="M${x+1.5} ${y0-6} V${y0+5}" stroke="${up?'#2fd67e':'#ff4d6a'}" stroke-width=".5"/>`}
+  d+=`<rect x="60" y="102" width="38" height="3" rx="1" fill="#3a3f5c"/>`}
+ else d+=`<rect x="80" y="96" width="10" height="10" fill="#2a2f45"/><rect x="77" y="80" width="16" height="24" rx="2.5" fill="#111"/><rect x="78.5" y="82" width="13" height="20" rx="1.5" fill="#0b1126"/><path d="M80 ${mood=='sad'?86:98} l3 ${mood=='sad'?3:-3} 3 ${mood=='sad'?4:-2} 4 ${mood=='sad'?3:-5}" stroke="${acc}" fill="none" stroke-width="1"/>${S.flags.cracked&&!S.owned.hp?'<path d="M86 84 l-4 6 l3 3 l-5 7 M86 84 l3 8" stroke="#fff" stroke-width=".5" fill="none"/>':''}`;
+ d+=`<ellipse cx="90" cy="92" rx="60" ry="40" fill="url(#mg)" style="mix-blend-mode:screen" opacity="${night?1:.5}"/>`;
+ d+=`<rect x="118" y="97" width="9" height="9" rx="1.5" fill="#eef1ff"/><path d="M127 99 q4 0 4 3 q0 3 -4 3" stroke="#eef1ff" fill="none" stroke-width="1.4"/><rect x="119" y="98" width="7" height="2" fill="#6b3f1f"/>`;
+ for(let i=0;i<2;i++)d+=`<path d="M${121+i*3} 95 q-2 -3 0 -6 q2 -3 0 -6" stroke="#fff" stroke-width=".8" fill="none" opacity="0" class="steam" style="animation-delay:${i*1.1}s"/>`;
+ /* kursi */
+ if(lv==0)d+=`<rect x="164" y="84" width="5" height="40" rx="2" fill="#3f8f8a"/><rect x="146" y="118" width="26" height="4" rx="1.5" fill="#3f8f8a"/><path d="M150 122 l-4 30 M168 122 l4 30" stroke="#2f6f6a" stroke-width="2.5"/>`;
+ else d+=`<path d="M160 70 Q174 68 174 82 L172 124 L158 124 Z" fill="#1d2235"/><path d="M164 74 L168 74 L167 120 L163 120Z" fill="${acc}"/><rect x="144" y="118" width="32" height="6" rx="3" fill="#1d2235"/><rect x="158" y="124" width="4" height="18" fill="#444a6a"/><path d="M146 150 h28 M160 142 v8" stroke="#444a6a" stroke-width="3" stroke-linecap="round"/>`;
+ /* RAKA */
+ d+=`<g class="breath">`;
+ d+=`<path d="M160 113 Q148 112 130 116 L129 124 Q146 127 162 124Z" fill="${pants}"/><path d="M128 117 L136 117 L137 150 L129 150Z" fill="${pants}"/><path d="M122 149 h17 v5 h-19 q0-5 2-5z" fill="#1b1b1b"/><path d="M120 154 h19" stroke="#eef1ff" stroke-width="1.2"/>`;
+ d+=`<g class="tp1"><path d="M148 90 Q138 98 130 103 L133 108 Q143 103 152 96Z" fill="#c24a1c"/><path d="M131 103 L107 100 L107 105 L133 108Z" fill="#c24a1c"/><circle cx="105" cy="102.5" r="3" fill="${skin}"/></g>`;
+ d+=`<path d="M145 84 Q160 79 169 91 L171 121 Q156 125 143 121 Q139 102 145 84Z" fill="url(#hood)"/><path d="M151 80 Q164 77 169 90 Q161 85 152 87Z" fill="#c24a1c"/><path d="M150 86 l-2 12 M153 86 l-1 13" stroke="#eef1ff" stroke-width=".8"/>`;
+ d+=`<rect x="149" y="72" width="8" height="11" rx="3" fill="${skin}"/>`;
+ d+=`<g class="tp2"><path d="M156 93 Q146 104 137 110 L140 114 Q151 108 160 99Z" fill="#e8642f"/><path d="M138 110 L111 107 L111 112 L140 114Z" fill="#e8642f"/><circle cx="109" cy="109.5" r="3.2" fill="${skin}"/></g>`;
+ d+=`<g><ellipse cx="152" cy="64" rx="11.5" ry="13" fill="${skin}"/><ellipse cx="159" cy="66" rx="2.6" ry="3.6" fill="#b37a50"/>`;
+ d+=`<path d="M140 62 Q137 47 152 46 Q168 46 165 62 Q164 55 160 54 Q157 60 151 56 Q146 59 140 61Z" fill="#1b1b1b"/><path d="M160 54 Q168 58 165 70 L161 70Z" fill="#1b1b1b"/><path d="M141 58 q4 -6 10 -5" stroke="#3a3a3a" stroke-width="1" fill="none"/>`;
+ d+=`<path d="M141.5 64 q-3.5 2 -0.5 5" stroke="#b37a50" stroke-width="1.2" fill="none"/>`;
+ const brow=mood=='sad'?'M143 58.5 l5 1.8':mood=='happy'?'M142.5 59 q2.8 -1.8 5.5 0':'M142.5 59.5 h5.5';
+ d+=`<path d="${brow}" stroke="#1b1b1b" stroke-width="1.4" stroke-linecap="round" fill="none"/>`;
+ d+=mood=='happy'?`<path d="M143 64 q2.2 -2.4 4.4 0" stroke="#1b1b1b" stroke-width="1.4" fill="none" stroke-linecap="round"/>`:`<g class="blink"><ellipse cx="145.5" cy="63.8" rx="1.4" ry="${mood=='sad'?1.4:1.9}" fill="#1b1b1b"/><circle cx="146" cy="63.2" r=".45" fill="#fff"/></g>`;
+ d+=mood=='happy'?`<path d="M142.5 70.5 q3 3.4 6 0" stroke="#7a3b2a" stroke-width="1.4" fill="#7a3b2a" stroke-linecap="round"/><ellipse cx="149" cy="68.5" rx="2.2" ry="1.1" fill="#ff8fa3" opacity=".55"/>`:mood=='sad'?`<path d="M142.8 72.5 q2.6 -2.4 5.2 0" stroke="#7a3b2a" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M163 56 q2 3 0 5 q-2 -2 0 -5z" fill="#8fd0ff"/>`:`<path d="M143 71.5 h4.5" stroke="#7a3b2a" stroke-width="1.4" stroke-linecap="round"/>`;
+ d+=`<path d="M145 51 Q156 43 164 57" stroke="#1b1b1b" stroke-width="2.6" fill="none"/><ellipse cx="160" cy="66" rx="4" ry="5" fill="#1b1b1b"/><ellipse cx="160" cy="66" rx="2.2" ry="3" fill="${acc}" opacity=".9"/></g>`;
+ if(mood!='ok')d+=`<g class="bob"><circle cx="178" cy="44" r="11" fill="#eef1ff"/><circle cx="168" cy="56" r="2.4" fill="#eef1ff"/><circle cx="164" cy="60" r="1.4" fill="#eef1ff"/><path d="${mood=='happy'?'M171 49 l4-4 3 3 6-7':'M171 40 l4 4 3-3 6 7'}" stroke="${acc}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${mood=='happy'?'M181 41 h3 v3':'M181 48 h3 v-3'}" stroke="${acc}" stroke-width="2" fill="none" stroke-linecap="round"/></g>`;
+ if(mood=='happy')d+=`<path d="M134 46 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2z" fill="#ffd27a" class="spark"/><path d="M170 30 l.8 2 2 .8 -2 .8 -.8 2 -.8 -2 -2 -.8 2 -.8z" fill="#ffd27a" class="spark" style="animation-delay:.5s"/>`;
+ d+=`</g>`;
+ /* tempat tidur / sofa / Ibu */
+ if(lv==0)d+=`<rect x="226" y="126" width="92" height="10" rx="2" fill="#5a4a6a"/><rect x="228" y="116" width="88" height="12" rx="4" fill="#e6e8f2"/><path d="M246 114 Q280 108 316 116 L316 128 L244 128Z" fill="url(#bl)"/><path d="M252 118 q14 -3 28 0 M262 123 q14 -3 28 0" stroke="#fff3" fill="none"/><rect x="288" y="108" width="26" height="10" rx="5" fill="#fff"/><rect x="228" y="136" width="4" height="10" fill="#3a2d40"/><rect x="312" y="136" width="4" height="10" fill="#3a2d40"/>`;
+ if(lv==1)d+=`<rect x="226" y="108" width="92" height="20" rx="6" fill="#3b4a7a"/><rect x="230" y="122" width="84" height="16" rx="5" fill="#4a5a92"/><rect x="236" y="114" width="20" height="12" rx="4" fill="${acc}" opacity=".85"/><rect x="226" y="138" width="4" height="8" fill="#22263a"/><rect x="314" y="138" width="4" height="8" fill="#22263a"/><path d="M300 108 q-6 -24 6 -40 M300 108 q8 -20 -2 -36 M300 108 q-14 -12 -16 -30" stroke="#3f9a5a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M292 108 h16 l-2 14 h-12z" fill="#eef1ff"/>`;
+ if(lv==2)d+=`<g class="breath"><path d="M262 150 Q258 110 270 96 Q282 110 280 150Z" fill="#2f8f6a"/><path d="M258 104 Q258 80 271 80 Q284 80 284 104 L286 118 Q271 124 256 118Z" fill="#2f8f6a"/><ellipse cx="271" cy="92" rx="8" ry="9.5" fill="#d9a27a"/><path d="M262 90 Q263 79 271 79 Q279 79 280 90" stroke="#24705a" stroke-width="2" fill="none"/><ellipse cx="268" cy="92" rx="1.1" ry="1.4" fill="#1b1b1b"/><ellipse cx="274.5" cy="92" rx="1.1" ry="1.4" fill="#1b1b1b"/><path d="M268 97 q3 2.4 6 0" stroke="#7a3b2a" stroke-width="1.2" fill="none"/><ellipse cx="266" cy="95.5" rx="1.6" ry=".8" fill="#ff8fa3" opacity=".5"/><ellipse cx="276.5" cy="95.5" rx="1.6" ry=".8" fill="#ff8fa3" opacity=".5"/><path d="M264 150 h6 M273 150 h6" stroke="#5a3a22" stroke-width="3"/></g><rect x="292" y="112" width="18" height="38" rx="3" fill="#7a4f30"/><path d="M301 112 q-8 -16 0 -30 q8 14 0 30" fill="#3f9a5a"/>`;
+ if(S.flags.cat){const cx=lv==0?268:200,cy=lv==0?110:152;d+=`<g><path d="M${cx-12} ${cy} q-6 -4 -2 -10" stroke="#e8823a" stroke-width="3" fill="none" stroke-linecap="round" class="tail"/><ellipse cx="${cx}" cy="${cy}" rx="12" ry="6.5" fill="#ff9a4d"/><path d="M${cx-6} ${cy-5} q4 3 8 0" stroke="#e8823a" fill="none"/><circle cx="${cx+10}" cy="${cy-3}" r="5.5" fill="#ff9a4d"/><path d="M${cx+6} ${cy-7} l1 -5 3 3z M${cx+11} ${cy-8} l2 -5 2 4z" fill="#ff9a4d"/><path d="M${cx+8} ${cy-3} q1 1 2 0 M${cx+11.5} ${cy-3} q1 1 2 0" stroke="#5a2a10" stroke-width=".7" fill="none"/><text x="${cx+16}" y="${cy-10}" font-size="6" fill="#eef1ff" font-family="Rubik,sans-serif" class="zz">z</text></g>`}
+ if(S.owned.motor&&lv<2)d+=`<path d="M190 162 a9 8 0 0 1 18 0z" fill="#ff7a45"/><path d="M196 156 h10 v3 h-12z" fill="#0b1126"/><rect x="189" y="161" width="20" height="2" fill="#c24a1c"/>`;
+ if(S.owned.mobil)d+=`<g transform="translate(${lv==1?96:132} ${lv==1?48:20})"><rect width="22" height="9" rx="2" fill="#eef1ff"/><path d="M3 6 h16 v-2 l-3 -2 h-8 l-3 2z" fill="#ff7a45"/><circle cx="6" cy="7" r="1.5" fill="#111"/><circle cx="16" cy="7" r="1.5" fill="#111"/></g>`;
+ if(S.owned.jet)d+=`<path d="M${lv==0?96:30} ${lv==0?48:96} l20 -3 2 1.5 -2 1.5 -20 1z M${lv==0?106:40} ${lv==0?46:94} l4 -5 h2 l-2 5z" fill="#eef1ff"/>`;
+ /* pencahayaan */
+ if(dark)d+=`<rect width="320" height="180" fill="#050817" opacity="${dark}"/><ellipse cx="96" cy="92" rx="70" ry="44" fill="url(#mg)" style="mix-blend-mode:screen"/>`;
+ if(night&&lv==0)d+=`<ellipse cx="96" cy="20" rx="100" ry="14" fill="#ffd27a" opacity=".08" filter="url(#gl)"/>`;
+ d+=`<rect width="320" height="180" fill="url(#vg)"/>`;
+ $('roomSvg').innerHTML=d}
 /* ---------- CHART ---------- */
 const cv=$('chart'),ctx=cv.getContext('2d');
 function drawChart(){const W=cv.clientWidth,H=cv.clientHeight;if(!W||!S)return;const r=devicePixelRatio||1;
@@ -777,6 +919,7 @@ $('bNew').onclick=()=>{if(load()&&!newArmed){newArmed=true;$('bNew').textContent
 function newGame(){S=fresh();startGame();say([...ST.intro(),()=>{S.flags.intro=1}])}
 function startGame(){$('title').classList.remove('on');kickAudio();sel=0;roomKey='';setSpeed(S.speed||1);showTab('home');pushNewsIfEmpty()}
 function pushNewsIfEmpty(){if(!S.news.length)pushNews('RakaEx buka 24 jam. 15 koin siap diperdagangkan.',true)}
+$('sStyle').textContent=MSL[musStyle];$('sStyle').onclick=()=>setStyle(musStyle=='mix'?'lofi':musStyle=='lofi'?'synth':'mix');
 setVo(voMode);$('sMus').textContent='Musik: '+(musPref?'nyala':'mati');
 if(location.hash=='#debug')window.DN={get S(){return S},tick,net,openPos,closePos,spot,event};
 showTitle();
